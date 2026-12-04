@@ -1,1 +1,19 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #060606;
+  --surface: rgba(18, 18, 20, 0.85);
+  --line: #2b2d31;
+  --text: #eceef1;
+  --muted: #9aa0a8;
+  --gold: #d4a63c;
+  --gold-hover: #e2b84f;
+  --on-gold: #1a1405;
+  --danger: #ff8a80;
+  --font: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
