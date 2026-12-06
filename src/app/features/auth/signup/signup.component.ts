@@ -37,10 +37,10 @@ export class SignupComponent {
     otp: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
   });
 
-  readonly maskedPhone = computed(() => {
-    const p = this.detailsForm.controls.phone.value;
-    return p ? `+91 ${p.slice(0, 2)}••••••${p.slice(-2)}` : '';
-  });
+ maskedPhone(): string {
+  const p = this.detailsForm.controls.phone.value;
+  return p ? `+91 ${p.slice(0, 2)}••••••${p.slice(-2)}` : '';
+}
 
   constructor() {
     this.destroyRef.onDestroy(() => clearInterval(this.timer));

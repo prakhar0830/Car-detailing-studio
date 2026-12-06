@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CATALOG, SEGMENTS, Segment, segmentLabel } from '../../core/car-catalog';
 import { VehicleService, vehicleName } from '../../core/vehical.service';
+import { AuthService } from '../../core/auth.service';
+
 
 // Standard (UP32 AB 1234) and Bharat series (22 BH 1234 AA) plates; spaces/hyphens allowed.
 const PLATE = /^(?:[A-Z]{2}[\s-]?\d{1,2}[\s-]?[A-Z]{1,3}[\s-]?\d{4}|\d{2}[\s-]?BH[\s-]?\d{4}[\s-]?[A-Z]{1,2})$/i;
@@ -13,7 +15,7 @@ type FieldName = 'brand' | 'model' | 'segment' | 'plate' | 'color';
 @Component({
   selector: 'app-vehicles',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './vehicles.component.html',
   styleUrl: './vehicles.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,6 +24,7 @@ export class VehiclesComponent {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly store = inject(VehicleService);
+  
 
   readonly brands = Object.keys(CATALOG);
   readonly segments = SEGMENTS;
@@ -29,6 +32,7 @@ export class VehiclesComponent {
   readonly name = vehicleName;
   readonly vehicles = this.store.vehicles;
   readonly showForm = signal(this.store.vehicles().length === 0);
+  readonly bookingModalOpen = signal(false);
 
   readonly form = this.fb.nonNullable.group({
     brand: ['', Validators.required],
@@ -42,6 +46,9 @@ export class VehiclesComponent {
   readonly isOther = computed(() => this.brand() === 'Other');
   readonly models = computed(() => CATALOG[this.brand()] ?? []);
 
+  private readonly auth = inject(AuthService);
+  readonly firstName = computed(() => this.auth.user()?.name.trim().split(/\s+/)[0] ?? '');
+
   constructor() {
     const { brand, model, segment } = this.form.controls;
 
@@ -54,6 +61,15 @@ export class VehiclesComponent {
       const hit = this.models().find((x) => x.model === m);
       if (hit) segment.setValue(hit.segment);
     });
+  }
+
+  openBooking(): void {
+    this.showForm.set(this.vehicles().length === 0);
+    this.bookingModalOpen.set(true);
+  }
+
+  closeBooking(): void {
+    this.bookingModalOpen.set(false);
   }
 
   show(field: FieldName): boolean {
@@ -79,6 +95,7 @@ export class VehiclesComponent {
 
   choose(id: string): void {
     this.store.select(id);
+    this.bookingModalOpen.set(false);
     this.router.navigate(['/packages']); // next screen we'll build
   }
 
@@ -91,4 +108,9 @@ export class VehiclesComponent {
     this.form.reset();
     this.showForm.set(false);
   }
+
+  logout(): void {
+  this.auth.logout();
+  this.router.navigate(['/login']);
+}
 }

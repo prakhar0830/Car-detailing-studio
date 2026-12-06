@@ -1,160 +1,216 @@
 <main class="page">
-  <img class="scene" src="garage-bg.jpg" alt="" aria-hidden="true" />
+  <!-- Full-Screen Clean Porsche Garage Background -->
+  <div class="bg-scene" aria-hidden="true">
+   <img class="bg-scene__img" src="garage-bg.jpg" alt="" />
+    <div class="bg-scene__overlay"></div>
+  </div>
   <span class="strip strip--1" aria-hidden="true"></span>
   <span class="strip strip--2" aria-hidden="true"></span>
 
-  <div class="brand-mark">
-    <div class="logo-crop">
-      <img class="logo-crop__img" src="anjani-logo.png" alt="Anjani Detailing Studio" />
-    </div>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <a class="brand-mark" routerLink="/vehicles" aria-label="Anjani Detailing Studio">
+  <img class="brand-mark__img" src="anjani-logo-nav.png" alt="Anjani Detailing Studio" />
+</a>
+
+    <nav class="nav" aria-label="Dashboard navigation">
+      <a class="is-active" href="#top">Home</a>
+      <button type="button" class="nav__btn" (click)="openBooking()">My Cars</button>
+      <a href="#services">Services</a>
+      <a href="#footer">Contact</a>
+      <button type="button" class="nav__btn" (click)="logout()">Log Out</button>
+    </nav>
+
+    <button type="button" class="btn btn--pill" (click)="openBooking()">
+      BOOK NOW <span aria-hidden="true">→</span>
+    </button>
+  </header>
+
+  <!-- Hero + Studio Stats -->
+  <section class="hero" id="top">
+  <p class="eyebrow">
+    @if (firstName()) {
+      Welcome, {{ firstName() }}
+    } @else {
+      Premium car care at your doorstep
+    }
+  </p>
+  <h1 class="hero__title">Royal treatment <span>for every car.</span></h1>
+  <p class="hero__lead">Add your car, pick a plan, and we’ll come to your home or office.</p>
+
+  <div class="hero__cta">
+    <button type="button" class="btn btn--gold" (click)="openBooking()">
+      BOOK NOW <span aria-hidden="true">→</span>
+    </button>
+    <button type="button" class="btn btn--outline" (click)="openBooking()">
+      {{ vehicles().length > 0 ? 'SELECT CAR (' + vehicles().length + ')' : 'ADD YOUR CAR' }}
+    </button>
   </div>
+</section>
 
-  <div class="layout">
-    <div class="intro">
-      <ul class="perks">
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /></svg>
-          <div><strong>We come to you</strong><span>Wash and detailing at your home or office.</span></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" /></svg>
-          <div><strong>Trained team</strong><span>Uniformed, verified detailers.</span></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z" /></svg>
-          <div><strong>Quality products</strong><span>Safe on your paint, glass and interiors.</span></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
-          <div><strong>Before &amp; after photos</strong><span>See proof of every job in your account.</span></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
-          <div><strong>Clear pricing, secure payment</strong><span>Price fixed by car type. Pay by UPI or card. No hidden charges.</span></div>
-        </li>
-      </ul>
+  <!-- Services Strip + Footer -->
+  <section class="bottom-section" id="services">
+    <div class="services-strip">
+      <div class="service-card" (click)="openBooking()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /></svg>
+        <div>
+          <h2>WE COME TO YOU</h2>
+          <p>Wash and detailing at your home or office.</p>
+        </div>
+      </div>
+
+      <div class="service-card" (click)="openBooking()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" /></svg>
+        <div>
+          <h2>TRAINED TEAM</h2>
+          <p>Uniformed, verified detailers with quality products.</p>
+        </div>
+      </div>
+
+      <div class="service-card" (click)="openBooking()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+        <div>
+          <h2>BEFORE &amp; AFTER PHOTOS</h2>
+          <p>See proof of every job in your account.</p>
+        </div>
+      </div>
+
+      <div class="service-card" (click)="openBooking()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+        <div>
+          <h2>CLEAR PRICING</h2>
+          <p>Fixed by car type. Pay by UPI or card. No hidden charges.</p>
+        </div>
+      </div>
     </div>
 
-    <div class="main">
-      <ol class="steps" aria-label="Booking steps">
-        <li class="is-active"><b>1</b> Your car</li>
-        <li><b>2</b> Package</li>
-        <li><b>3</b> Book</li>
-      </ol>
+    <!-- <footer class="brand-footer" id="footer">
+      <p class="headline">Royal treatment, <em>at your doorstep.</em></p>
+      <p class="sub">Car wash and detailing, done at your home or office.</p>
+    </footer> -->
+  </section>
 
-      <section class="card">
-        @if (vehicles().length > 0) {
-          <h1>Select your car</h1>
-          <p class="lead">Choose the car you want to book for.</p>
+  <!-- Car Selection / Add Car Modal (Opens on "Book Now") -->
+  @if (bookingModalOpen()) {
+    <div class="modal-backdrop" (click)="closeBooking()">
+      <div class="main" (click)="$event.stopPropagation()">
+        <button type="button" class="modal-close" (click)="closeBooking()" aria-label="Close car selection">✕</button>
 
-          <ul class="cars">
-            @for (v of vehicles(); track v.id) {
-              <li>
-                <button type="button" class="car" (click)="choose(v.id)">
-                  <span class="car__name">{{ name(v) }}</span>
-                  <span class="car__meta">{{ v.plate }} · {{ segmentLabel(v.segment) }}</span>
-                </button>
-                <button type="button" class="remove" (click)="remove(v.id)" [attr.aria-label]="'Remove ' + name(v)">
-                  Remove
-                </button>
-              </li>
+        <ol class="steps" aria-label="Booking steps">
+          <li class="is-active"><b>1</b> Your car</li>
+          <li><b>2</b> Package</li>
+          <li><b>3</b> Book</li>
+        </ol>
+
+        <section class="card">
+          @if (vehicles().length > 0) {
+            <h2>Select your car</h2>
+            <p class="lead">Choose the car you want to book for.</p>
+
+            <ul class="cars">
+              @for (v of vehicles(); track v.id) {
+                <li>
+                  <button type="button" class="car" (click)="choose(v.id)">
+                    <span class="car__name">{{ name(v) }}</span>
+                    <span class="car__meta">{{ v.plate }} · {{ segmentLabel(v.segment) }}</span>
+                  </button>
+                  <button type="button" class="remove" (click)="remove(v.id)" [attr.aria-label]="'Remove ' + name(v)">
+                    Remove
+                  </button>
+                </li>
+              }
+            </ul>
+
+            @if (!showForm()) {
+              <button type="button" class="btn btn--ghost-card" (click)="showForm.set(true)">+ Add another car</button>
+            } @else {
+              <h3>Add a new car</h3>
             }
-          </ul>
-
-          @if (!showForm()) {
-            <button type="button" class="btn btn--ghost" (click)="showForm.set(true)">+ Add another car</button>
           } @else {
-            <h2>Add a new car</h2>
+            <h2>Add your car</h2>
+            <p class="lead">We use this to price your service and to identify your car when our team arrives.</p>
           }
-        } @else {
-          <h1>Add your car</h1>
-          <p class="lead">We use this to price your service and to identify your car when our team arrives.</p>
-        }
 
-        @if (showForm()) {
-          <form [formGroup]="form" (ngSubmit)="save()" novalidate>
-            <div class="field">
-              <label for="brand">Brand</label>
-              <select id="brand" formControlName="brand">
-                <option value="" disabled>Select brand</option>
-                @for (b of brands; track b) {
-                  <option [value]="b">{{ b }}</option>
-                }
-                <option value="Other">Other</option>
-              </select>
-              @if (show('brand')) {
-                <p class="field__error" role="alert">Select your car’s brand.</p>
-              }
-            </div>
-
-            <div class="field">
-              @if (isOther()) {
-                <label for="model">Brand and model</label>
-                <input id="model" type="text" formControlName="model" placeholder="e.g. Jeep Compass" autocomplete="off" />
-              } @else {
-                <label for="model">Model</label>
-                <select id="model" formControlName="model">
-                  <option value="" disabled>{{ models().length ? 'Select model' : 'Select a brand first' }}</option>
-                  @for (m of models(); track m.model) {
-                    <option [value]="m.model">{{ m.model }}</option>
+          @if (showForm()) {
+            <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+              <div class="field">
+                <label for="brand">Brand</label>
+                <select id="brand" formControlName="brand">
+                  <option value="" disabled>Select brand</option>
+                  @for (b of brands; track b) {
+                    <option [value]="b">{{ b }}</option>
                   }
+                  <option value="Other">Other</option>
                 </select>
-              }
-              @if (show('model')) {
-                <p class="field__error" role="alert">Select or enter your car’s model.</p>
-              }
-            </div>
-
-            <fieldset class="field">
-              <legend>Car type <span class="optional">(decides your price)</span></legend>
-              <div class="chips">
-                @for (s of segments; track s.value) {
-                  <label class="chip">
-                    <input type="radio" formControlName="segment" [value]="s.value" />
-                    <span>{{ s.label }}</span>
-                  </label>
-                }
-              </div>
-              @if (show('segment')) {
-                <p class="field__error" role="alert">Choose your car type.</p>
-              }
-            </fieldset>
-
-            <div class="row">
-              <div class="field">
-                <label for="plate">Number plate</label>
-                <input
-                  id="plate"
-                  class="plate"
-                  type="text"
-                  formControlName="plate"
-                  placeholder="UP32 AB 1234"
-                  maxlength="14"
-                  autocomplete="off"
-                />
-                @if (show('plate')) {
-                  <p class="field__error" role="alert">Enter a valid number plate.</p>
+                @if (show('brand')) {
+                  <p class="field__error" role="alert">Select your car’s brand.</p>
                 }
               </div>
 
               <div class="field">
-                <label for="color">Colour <span class="optional">(optional)</span></label>
-                <input id="color" type="text" formControlName="color" placeholder="e.g. Black" autocomplete="off" />
+                @if (isOther()) {
+                  <label for="model">Brand and model</label>
+                  <input id="model" type="text" formControlName="model" placeholder="e.g. Jeep Compass" autocomplete="off" />
+                } @else {
+                  <label for="model">Model</label>
+                  <select id="model" formControlName="model">
+                    <option value="" disabled>{{ models().length ? 'Select model' : 'Select a brand first' }}</option>
+                    @for (m of models(); track m.model) {
+                      <option [value]="m.model">{{ m.model }}</option>
+                    }
+                  </select>
+                }
+                @if (show('model')) {
+                  <p class="field__error" role="alert">Select or enter your car’s model.</p>
+                }
               </div>
-            </div>
 
-            <button class="btn" type="submit">Save and choose package</button>
-            @if (vehicles().length > 0) {
-              <button type="button" class="btn btn--ghost" (click)="cancel()">Cancel</button>
-            }
-          </form>
-        }
-      </section>
+              <fieldset class="field">
+                <legend>Car type <span class="optional">(decides your price)</span></legend>
+                <div class="chips">
+                  @for (s of segments; track s.value) {
+                    <label class="chip">
+                      <input type="radio" formControlName="segment" [value]="s.value" />
+                      <span>{{ s.label }}</span>
+                    </label>
+                  }
+                </div>
+                @if (show('segment')) {
+                  <p class="field__error" role="alert">Choose your car type.</p>
+                }
+              </fieldset>
+
+              <div class="row">
+                <div class="field">
+                  <label for="plate">Number plate</label>
+                  <input
+                    id="plate"
+                    class="plate"
+                    type="text"
+                    formControlName="plate"
+                    placeholder="UP32 AB 1234"
+                    maxlength="14"
+                    autocomplete="off"
+                  />
+                  @if (show('plate')) {
+                    <p class="field__error" role="alert">Enter a valid number plate.</p>
+                  }
+                </div>
+
+                <div class="field">
+                  <label for="color">Colour <span class="optional">(optional)</span></label>
+                  <input id="color" type="text" formControlName="color" placeholder="e.g. Black" autocomplete="off" />
+                </div>
+              </div>
+
+              <button class="btn btn--submit" type="submit">Save and choose package</button>
+              @if (vehicles().length > 0) {
+                <button type="button" class="btn btn--ghost-card" (click)="cancel()">Cancel</button>
+              }
+            </form>
+          }
+        </section>
+      </div>
     </div>
-  </div>
-
-  <footer class="brand-footer">
-    <p class="headline">Royal treatment, <em>at your doorstep.</em></p>
-    <p class="sub">Car wash and detailing, done at your home or office.</p>
-  </footer>
+  }
 </main>

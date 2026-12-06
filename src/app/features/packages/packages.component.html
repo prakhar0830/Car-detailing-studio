@@ -1,0 +1,58 @@
+<main class="page">
+  <div class="bg" aria-hidden="true"><img src="hero-bg.jpg" alt="" /></div>
+
+  <header class="topbar">
+    <a class="logo" routerLink="/vehicles" aria-label="Anjani Detailing Studio, home">
+      <img src="anjani-logo-nav.png" alt="Anjani Detailing Studio" />
+    </a>
+    <a class="back" routerLink="/vehicles">← Back</a>
+  </header>
+
+  <section class="content">
+    <ol class="steps" aria-label="Booking steps">
+      <li class="is-done"><b>1</b> Your car</li>
+      <li class="is-active"><b>2</b> Package</li>
+      <li><b>3</b> Book</li>
+    </ol>
+
+    <h1>Choose your plan</h1>
+
+    @if (vehicle(); as v) {
+      <p class="car-chip">
+        For <strong>{{ carName() }}</strong> · {{ v.plate }} · {{ segment() }}
+        <a routerLink="/vehicles">Change car</a>
+      </p>
+    }
+
+    <div class="plans">
+      @for (p of plans; track p.id) {
+        <article class="plan" [class.plan--featured]="p.recommended">
+          @if (p.recommended) {
+            <span class="badge">Recommended</span>
+          }
+          <h2>{{ p.name }}</h2>
+          <p class="tagline">{{ p.tagline }}</p>
+
+          <p class="price">
+            <strong>{{ price(p) }}</strong><span>/ month</span>
+          </p>
+
+          <ul class="features">
+            @for (f of p.features; track f) {
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" /></svg>
+                {{ f }}
+              </li>
+            }
+          </ul>
+
+          <button type="button" class="btn" [class.btn--outline]="!p.recommended" (click)="choose(p)">
+            Choose {{ p.name }}
+          </button>
+        </article>
+      }
+    </div>
+
+    <p class="note">Price is based on your car type.</p>
+  </section>
+</main>

@@ -1,0 +1,88 @@
+<main class="page">
+  <div class="bg" aria-hidden="true"><img src="hero-bg.jpg" alt="" /></div>
+
+  <div class="wrap">
+    <img class="logo" src="anjani-logo-nav.png" alt="Anjani Detailing Studio" />
+
+    <section class="card">
+      @if (step() === 'phone') {
+        <h1>Welcome Back</h1>
+        <p class="lead">Log in with your mobile number. We’ll send you a one-time code.</p>
+
+        <form [formGroup]="phoneForm" (ngSubmit)="sendOtp()" novalidate>
+          <div class="field">
+            <label for="phone">Mobile Number</label>
+            <div class="phone">
+              <span class="phone__prefix">+91</span>
+              <input
+                id="phone"
+                type="tel"
+                inputmode="numeric"
+                maxlength="10"
+                formControlName="phone"
+                autocomplete="tel-national"
+                placeholder="98765 43210"
+              />
+            </div>
+            @if (showPhoneError()) {
+              <p class="field__error" role="alert">Enter a valid 10-digit mobile number.</p>
+            }
+          </div>
+
+          @if (error()) {
+            <p class="banner" role="alert">
+              {{ error() }}
+              @if (noAccount()) {
+                <a routerLink="/signup">Create an account</a>
+              }
+            </p>
+          }
+
+          <button class="btn" type="submit" [disabled]="loading()">
+            {{ loading() ? 'Sending Code…' : 'Send Code' }}
+          </button>
+        </form>
+
+        <p class="switch">New to Anjani? <a routerLink="/signup">Create an account</a></p>
+      } @else {
+        <h1>Enter the Code</h1>
+        <p class="lead">
+          We sent a 6-digit code to {{ maskedPhone() }}.
+          <button type="button" class="link" (click)="changeNumber()">Change number</button>
+        </p>
+
+        <form [formGroup]="otpForm" (ngSubmit)="verifyOtp()" novalidate>
+          <div class="field">
+            <label for="otp">Verification Code</label>
+            <input
+              id="otp"
+              class="otp"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              formControlName="otp"
+              autocomplete="one-time-code"
+              placeholder="······"
+            />
+          </div>
+
+          @if (error()) {
+            <p class="banner" role="alert">{{ error() }}</p>
+          }
+
+          <button class="btn" type="submit" [disabled]="loading() || otpForm.invalid">
+            {{ loading() ? 'Verifying…' : 'Verify and Log In' }}
+          </button>
+        </form>
+
+        <p class="switch">
+          @if (resendIn() > 0) {
+            Resend code in {{ resendIn() }}s
+          } @else {
+            Didn’t get it? <button type="button" class="link" (click)="resend()">Resend code</button>
+          }
+        </p>
+      }
+    </section>
+  </div>
+</main>

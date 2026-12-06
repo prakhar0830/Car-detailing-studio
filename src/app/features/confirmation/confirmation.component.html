@@ -1,0 +1,109 @@
+<main class="page">
+  <div class="bg" aria-hidden="true"><img src="hero-bg.jpg" alt="" /></div>
+
+  <header class="topbar">
+    <a class="logo" routerLink="/vehicles" aria-label="Anjani Detailing Studio, home">
+      <img src="anjani-logo-nav.png" alt="Anjani Detailing Studio" />
+    </a>
+  </header>
+
+  @if (confirmed; as c) {
+    <section class="content">
+      <ol class="steps" aria-label="Booking steps">
+        <li class="is-done"><b>1</b> Your Car</li>
+        <li class="is-done"><b>2</b> Package</li>
+        <li class="is-done"><b>3</b> Book</li>
+      </ol>
+
+      <div class="tick" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+      </div>
+
+      <h1>Booking Received</h1>
+      <p class="lead">
+        Thank you, {{ firstName(c) }}. We have your request for
+        <strong>{{ longDate(c.details.date) }}</strong>.
+      </p>
+
+      <div class="ref">
+        <span>Booking Reference</span>
+        <strong>{{ c.ref }}</strong>
+        <button type="button" class="copy" (click)="copyRef(c.ref)">{{ copied() ? 'Copied' : 'Copy' }}</button>
+      </div>
+
+      <div class="cards">
+        <section class="card">
+          <h2>Booking Details</h2>
+          <dl class="rows">
+            <div>
+              <dt>Car</dt>
+              <dd>{{ c.car.name }}<small>{{ c.car.plate }} · {{ c.car.segmentLabel }}</small></dd>
+            </div>
+            <div>
+              <dt>Plan</dt>
+              <dd>{{ c.planName }}<small>{{ c.planTagline }}</small></dd>
+            </div>
+            <div>
+              <dt>First Visit</dt>
+              <dd>{{ longDate(c.details.date) }}<small>{{ slotLabel(c.details.slot) }}</small></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>
+                {{ addressLine(c) }}
+                @if (c.details.addressType) {
+                  <span class="tag">{{ c.details.addressType }}</span>
+                }
+                @if (c.details.mapLink) {
+                  <small><a [href]="c.details.mapLink" target="_blank" rel="noopener">View map pin</a></small>
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd>+91 {{ c.details.phone }}</dd>
+            </div>
+            <div>
+              <dt>Payment</dt>
+              <dd>{{ paymentText(c) }}</dd>
+            </div>
+          </dl>
+
+          <div class="total">
+            <span>Monthly Total</span>
+            <strong>{{ formatPrice(c.monthlyPrice) }}<small>/ month</small></strong>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>What Happens Next</h2>
+          <ol class="next">
+            <li>
+              <b>1</b>
+              <div>
+                <strong>We Confirm Your Slot</strong>
+                <p>Our team will call or message you on +91 {{ c.details.phone }} to confirm your first visit.</p>
+              </div>
+            </li>
+            <li>
+              <b>2</b>
+              <div>
+                <strong>We Come to You</strong>
+                <p>A uniformed detailer arrives at your address in your chosen time window, with everything needed.</p>
+              </div>
+            </li>
+            <li>
+              <b>3</b>
+              <div>
+                <strong>You See the Results</strong>
+                <p>Before and after photos of each visit will appear in your account.</p>
+              </div>
+            </li>
+          </ol>
+
+          <a class="btn" routerLink="/vehicles">Back to Home</a>
+        </section>
+      </div>
+    </section>
+  }
+</main>
