@@ -1,40 +1,73 @@
-<main class="page">
-  <div class="bg" aria-hidden="true"><img src="hero-bg.jpg" alt="" /></div>
+<main class="page relative overflow-x-clip bg-bg px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-12">
+  <!-- Background -->
+  <div class="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
+    <img class="size-full object-cover object-[center_30%] opacity-50" src="hero-bg.jpg" alt="" />
+    <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,7,8,0.97)_0%,rgba(7,7,8,0.94)_22%,rgba(7,7,8,0.75)_45%,rgba(7,7,8,0.95)_100%)]"></div>
+  </div>
 
-  <header class="topbar">
-    <a class="logo" routerLink="/vehicles" aria-label="Anjani Detailing Studio, home">
-      <img src="anjani-logo-nav.png" alt="Anjani Detailing Studio" />
+  <header class="relative z-10 flex w-full items-center justify-between lg:px-6">
+    <a routerLink="/vehicles" class="block w-32 sm:w-38" aria-label="Anjani Detailing Studio, home">
+      <img class="block h-auto w-full" src="anjani-logo-nav.png" alt="Anjani Detailing Studio" />
     </a>
-    <a class="back" routerLink="/packages">← Back to Plans</a>
+    <a routerLink="/packages" class="text-[0.72rem] font-medium tracking-[0.12em] text-muted uppercase transition-colors hover:text-gold sm:text-[0.78rem]">← Back to Plans</a>
   </header>
 
-  <section class="content">
-    <ol class="steps" aria-label="Booking steps">
-      <li class="is-done"><b>1</b> Your Car</li>
-      <li class="is-done"><b>2</b> Package</li>
-      <li class="is-active"><b>3</b> Book</li>
+  <section class="relative z-10 mx-auto mt-4 max-w-5xl text-center sm:mt-2 lg:-mt-1">
+    <!-- Steps -->
+    <ol
+      class="mx-auto mb-3 inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-black/70 px-4 py-2 text-[0.8rem] text-muted backdrop-blur-md"
+      aria-label="Booking steps"
+    >
+      <li class="flex items-center gap-1.5 text-text">
+        <b class="grid size-6 place-items-center rounded-full border border-gold text-[0.7rem] font-semibold text-gold">1</b>
+        <span class="hidden sm:inline">Your Car</span>
+      </li>
+      <li class="flex items-center gap-2 text-text">
+        <span class="h-px w-5 bg-line sm:w-7" aria-hidden="true"></span>
+        <b class="grid size-6 place-items-center rounded-full border border-gold text-[0.7rem] font-semibold text-gold">2</b>
+        <span class="hidden sm:inline">Package</span>
+      </li>
+      <li class="flex items-center gap-2 text-text">
+        <span class="h-px w-5 bg-line sm:w-7" aria-hidden="true"></span>
+        <b class="grid size-6 place-items-center rounded-full border border-gold bg-gold text-[0.7rem] font-semibold text-on-gold">3</b>
+        Book
+      </li>
     </ol>
 
-    <h1>Where and When?</h1>
-    <p class="lead">Tell us where to come and pick a time that suits you. Our team arrives with everything needed.</p>
+    <h1
+      class="m-0 font-['Cormorant_Garamond','Times_New_Roman',serif] text-[clamp(2rem,7vw,3rem)] leading-[1.1] font-medium tracking-[0.02em] text-[#f4f1ea] [text-shadow:0_2px_24px_rgba(0,0,0,0.8)]"
+    >
+      Where and When?
+    </h1>
+    <span class="mx-auto mt-3 mb-3 block h-px w-16 bg-linear-to-r from-transparent via-gold to-transparent" aria-hidden="true"></span>
+    <p class="mx-auto max-w-[34rem] text-[0.92rem] leading-relaxed text-muted">
+      Tell us where to come and pick a time that suits you. Our team arrives with everything needed.
+    </p>
 
-    <form class="layout" [formGroup]="form" (ngSubmit)="confirm()" novalidate>
+    <form
+  class="mx-auto mt-8 grid max-w-136 grid-cols-[minmax(0,1fr)] items-stretch gap-5 text-left lg:max-w-[62rem] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]"
+   [formGroup]="form"
+   (ngSubmit)="confirm()"
+   novalidate
+ >
       <!-- LEFT: address -->
-      <section class="card card--address">
-        <header class="card__head">
-          <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+      <section class="rounded-[20px] border border-white/12 bg-linear-to-br from-[rgba(24,24,27,0.92)] to-[rgba(10,10,11,0.94)] p-4 backdrop-blur-md sm:p-6">
+          <header class="mb-5 flex flex-wrap items-center gap-x-3.5 gap-y-3">          <span class="grid size-10 shrink-0 place-items-center rounded-full border border-gold/45" aria-hidden="true">
+            <svg class="size-[1.15rem] fill-none stroke-gold stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
           </span>
-          <div>
-            <h2>Service Address</h2>
-            <p>Where our team will come.</p>
+          <div class="min-w-0 flex-1">
+            <h2 class="m-0 font-['Cormorant_Garamond','Times_New_Roman',serif] text-[1.4rem] font-semibold tracking-[0.01em] text-white">Service Address</h2>
+            <p class="mt-0.5 text-[0.82rem] text-muted">Where our team will come.</p>
           </div>
           <button
             type="button"
-            class="chip-btn"
-            [class.is-found]="locationState() === 'found'"
             [disabled]="locationState() === 'locating'"
             (click)="useMyLocation()"
+            class="shrink-0 cursor-pointer rounded-full border px-3.5 py-2 text-[0.7rem] font-semibold tracking-widest uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text disabled:cursor-wait disabled:opacity-60 max-sm:w-full max-sm:py-2.5"            [class]="
+              locationState() === 'found'
+                ? 'border-gold bg-gold/15 text-gold'
+                : 'border-gold/50 bg-transparent text-gold enabled:hover:bg-gold/10'
+            "
           >
             @switch (locationState()) {
               @case ('locating') { Locating… }
@@ -45,102 +78,167 @@
         </header>
 
         @if (locationState() === 'found') {
-          <p class="hint">Map pin added. Please still fill in your address below.</p>
+          <p class="-mt-2 mb-4 text-[0.78rem] leading-normal text-muted">Map pin added. Please still fill in your address below.</p>
         }
         @if (locationState() === 'failed') {
-          <p class="hint hint--warn">We couldn’t get your location. Please type your address instead.</p>
+          <p class="-mt-2 mb-4 text-[0.78rem] leading-normal text-[#f0b36b]">We couldn’t get your location. Please type your address instead.</p>
         }
 
-        <div class="grid">
-          <label class="field">
-            <span>Full Name</span>
-            <input formControlName="name" autocomplete="name" placeholder="Your full name" [class.is-invalid]="invalid('name')" />
-            @if (invalid('name')) { <em>Enter your name.</em> }
+        <div class="grid grid-cols-1 content-start gap-4 sm:grid-cols-2">
+          <label class="grid content-start gap-1.5">
+            <span class="text-[0.8rem] font-semibold text-white">Full Name</span>
+            <input
+              formControlName="name"
+              autocomplete="name"
+              placeholder="Your full name"
+              class="w-full rounded-[10px] border bg-white/4 px-3.5 py-3 text-base text-white transition-colors placeholder:text-white/30 focus:border-gold focus:bg-gold/6 focus:ring-3 focus:ring-gold/15 focus:outline-none"
+              [class]="invalid('name') ? 'is-invalid border-danger' : 'border-white/14 hover:border-white/30'"
+            />
+            @if (invalid('name')) { <em class="text-xs text-danger not-italic">Enter your name.</em> }
           </label>
-          <label class="field">
-            <span>Mobile Number</span>
-            <input formControlName="phone" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="98765 43210" [class.is-invalid]="invalid('phone')" />
-            @if (invalid('phone')) { <em>Enter a 10-digit mobile number.</em> }
-          </label>
-          <label class="field field--full">
-            <span>House / Flat / Building</span>
-            <input formControlName="house" autocomplete="address-line1" placeholder="B-204, Gomti Heights" [class.is-invalid]="invalid('house')" />
-            @if (invalid('house')) { <em>Enter your house or building.</em> }
-          </label>
-          <label class="field field--full">
-            <span>Area / Street</span>
-            <input formControlName="area" autocomplete="address-line2" placeholder="Gomti Nagar, Lucknow" [class.is-invalid]="invalid('area')" />
-            @if (invalid('area')) { <em>Enter your area.</em> }
-          </label>
-          <label class="field">
-            <span>Landmark <small>(optional)</small></span>
-            <input formControlName="landmark" placeholder="Near the main gate" />
-          </label>
-          <label class="field">
-            <span>Pincode</span>
-            <input formControlName="pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="226010" [class.is-invalid]="invalid('pincode')" />
-            @if (invalid('pincode')) { <em>Enter a 6-digit pincode.</em> }
-          </label>
-          <fieldset class="field field--full">
-  <legend>Address Type</legend>
-  <div class="types">
-    @for (t of addressTypes; track t) {
-      <label class="type">
-        <input type="radio" formControlName="addressType" [value]="t" />
-        <span>{{ t }}</span>
-      </label>
-    }
-  </div>
-</fieldset>
 
-<label class="field field--full">
-  <span>Parking Instructions <small>(optional)</small></span>
-  <textarea formControlName="notes" rows="3" placeholder="Basement level 1, slot 14"></textarea>
-</label>
+          <label class="grid content-start gap-1.5">
+            <span class="text-[0.8rem] font-semibold text-white">Mobile Number</span>
+            <input
+              formControlName="phone"
+              inputmode="numeric"
+              maxlength="10"
+              autocomplete="tel"
+              placeholder="98765 43210"
+              class="w-full rounded-[10px] border bg-white/4 px-3.5 py-3 text-base text-white transition-colors placeholder:text-white/30 focus:border-gold focus:bg-gold/6 focus:ring-3 focus:ring-gold/15 focus:outline-none"
+              [class]="invalid('phone') ? 'is-invalid border-danger' : 'border-white/14 hover:border-white/30'"
+            />
+            @if (invalid('phone')) { <em class="text-xs text-danger not-italic">Enter a 10-digit mobile number.</em> }
+          </label>
+
+          <label class="grid content-start gap-1.5 sm:col-span-2">
+            <span class="text-[0.8rem] font-semibold text-white">House / Flat / Building</span>
+            <input
+              formControlName="house"
+              autocomplete="address-line1"
+              placeholder="B-204, Gomti Heights"
+              class="w-full rounded-[10px] border bg-white/4 px-3.5 py-3 text-base text-white transition-colors placeholder:text-white/30 focus:border-gold focus:bg-gold/6 focus:ring-3 focus:ring-gold/15 focus:outline-none"
+              [class]="invalid('house') ? 'is-invalid border-danger' : 'border-white/14 hover:border-white/30'"
+            />
+            @if (invalid('house')) { <em class="text-xs text-danger not-italic">Enter your house or building.</em> }
+          </label>
+
+          <label class="grid content-start gap-1.5 sm:col-span-2">
+            <span class="text-[0.8rem] font-semibold text-white">Area / Street</span>
+            <input
+              formControlName="area"
+              autocomplete="address-line2"
+              placeholder="Gomti Nagar, Lucknow"
+              class="w-full rounded-[10px] border bg-white/4 px-3.5 py-3 text-base text-white transition-colors placeholder:text-white/30 focus:border-gold focus:bg-gold/6 focus:ring-3 focus:ring-gold/15 focus:outline-none"
+              [class]="invalid('area') ? 'is-invalid border-danger' : 'border-white/14 hover:border-white/30'"
+            />
+            @if (invalid('area')) { <em class="text-xs text-danger not-italic">Enter your area.</em> }
+          </label>
+
+          <label class="grid content-start gap-1.5">
+            <span class="text-[0.8rem] font-semibold text-white">Landmark <small class="font-normal text-muted">(optional)</small></span>
+            <input
+              formControlName="landmark"
+              placeholder="Near the main gate"
+              class="w-full rounded-[10px] border border-white/14 bg-white/4 px-3.5 py-3 text-base text-white transition-colors placeholder:text-white/30 hover:border-white/30 focus:border-gold focus:bg-gold/6 focus:ring-3 focus:ring-gold/15 focus:outline-none"
+            />
+          </label>
+
+          <label class="grid content-start gap-1.5">
+            <span class="text-[0.8rem] font-semibold text-white">Pincode</span>
+            <input
+              formControlName="pincode"
+              inputmode="numeric"
+              maxlength="6"
+              autocomplete="postal-code"
+              placeholder="226010"
+              class="w-full rounded-[10px] border bg-white/4 px-3.5 py-3 text-base text-white transition-colors placeholder:text-white/30 focus:border-gold focus:bg-gold/6 focus:ring-3 focus:ring-gold/15 focus:outline-none"
+              [class]="invalid('pincode') ? 'is-invalid border-danger' : 'border-white/14 hover:border-white/30'"
+            />
+            @if (invalid('pincode')) { <em class="text-xs text-danger not-italic">Enter a 6-digit pincode.</em> }
+          </label>
+
+          <fieldset class="m-0 min-w-0 border-0 p-0 sm:col-span-2">
+            <legend class="mb-1.5 p-0 text-[0.8rem] font-semibold text-white">Address Type</legend>
+            <div class="flex flex-wrap gap-2">
+              @for (t of addressTypes; track t) {
+                <label class="relative">
+                  <input type="radio" formControlName="addressType" [value]="t" class="peer absolute inset-0 cursor-pointer opacity-0" />
+                  <span
+                    class="block cursor-pointer rounded-full border border-white/14 bg-white/3 px-5 py-2.5 text-[0.85rem] font-medium text-muted transition-colors peer-checked:border-gold peer-checked:bg-gold/12 peer-checked:text-gold peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-text hover:border-gold/50"
+                  >
+                    {{ t }}
+                  </span>
+                </label>
+              }
+            </div>
+          </fieldset>
+
+          <label class="grid content-start gap-1.5 sm:col-span-2">
+            <span class="text-[0.8rem] font-semibold text-white">Parking Instructions <small class="font-normal text-muted">(optional)</small></span>
+            <textarea
+              formControlName="notes"
+              rows="3"
+              placeholder="Basement level 1, slot 14"
+              class="min-h-22 w-full resize-y rounded-[10px] border border-white/14 bg-white/4 px-3.5 py-3 text-base leading-normal text-white transition-colors placeholder:text-white/30 hover:border-white/30 focus:border-gold focus:bg-gold/6 focus:ring-3 focus:ring-gold/15 focus:outline-none"
+            ></textarea>
+          </label>
         </div>
       </section>
 
       <!-- RIGHT: when + payment -->
-      <div class="col">
-        <section class="card">
-          <header class="card__head">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M8 3v4M16 3v4M3.5 10h17" /></svg>
+       <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 lg:grid-rows-[auto_1fr]">        <section class="rounded-[20px] border border-white/12 bg-linear-to-br from-[rgba(24,24,27,0.92)] to-[rgba(10,10,11,0.94)] p-4 backdrop-blur-md sm:p-6">
+          <header class="mb-5 flex items-center gap-3.5">
+            <span class="grid size-10 shrink-0 place-items-center rounded-full border border-gold/45" aria-hidden="true">
+              <svg class="size-[1.15rem] fill-none stroke-gold stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M8 3v4M16 3v4M3.5 10h17" /></svg>
             </span>
-            <div>
-              <h2>First Visit</h2>
-              <p>Pick the day your plan starts and a time window.</p>
+            <div class="min-w-0 flex-1">
+              <h2 class="m-0 font-['Cormorant_Garamond','Times_New_Roman',serif] text-[1.4rem] font-semibold tracking-[0.01em] text-white">First Visit</h2>
+              <p class="mt-0.5 text-[0.82rem] text-muted">Pick the day your plan starts and a time window.</p>
             </div>
           </header>
 
-          <div class="days" role="radiogroup" aria-label="Choose a day">
+          <!-- Days: phone par side-scroll, 640px se upar 7 ek line mein -->
+          <div
+            class="mb-4 -mr-1 flex gap-2 overflow-x-auto pr-1 pb-1 [scrollbar-width:none] sm:mr-0 sm:grid sm:grid-cols-7 sm:gap-1.5 sm:overflow-visible sm:pr-0 [&::-webkit-scrollbar]:hidden"
+            role="radiogroup"
+            aria-label="Choose a day"
+          >
             @for (d of days; track d.iso) {
               <button
                 type="button"
                 role="radio"
-                class="day"
-                [class.is-selected]="selectedDay() === d.iso"
                 [attr.aria-checked]="selectedDay() === d.iso"
                 [disabled]="dayDisabled(d)"
                 (click)="pickDay(d.iso)"
+                class="grid w-16 shrink-0 cursor-pointer justify-items-center gap-0.5 rounded-xl border py-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text disabled:cursor-not-allowed disabled:opacity-30 sm:w-auto"
+                [class]="
+                  selectedDay() === d.iso
+                    ? 'border-gold bg-linear-to-b from-[#e8bd55] to-gold text-on-gold'
+                    : 'border-white/12 bg-white/3 text-muted enabled:hover:border-gold/50'
+                "
               >
-                <small>{{ d.weekday }}</small>
-                <strong>{{ d.day }}</strong>
-                <small>{{ d.month }}</small>
+                <small class="text-[0.66rem] tracking-[0.04em]">{{ d.weekday }}</small>
+                <strong class="text-xl font-semibold" [class]="selectedDay() === d.iso ? 'text-on-gold' : 'text-white'">{{ d.day }}</strong>
+                <small class="text-[0.66rem] tracking-[0.04em]">{{ d.month }}</small>
               </button>
             }
           </div>
 
-          <div class="slots" role="radiogroup" aria-label="Choose a time">
+          <div class="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Choose a time">
             @for (s of slots; track s.id) {
               <button
                 type="button"
                 role="radio"
-                class="slot"
-                [class.is-selected]="selectedSlot() === s.id"
                 [attr.aria-checked]="selectedSlot() === s.id"
                 [disabled]="slotDisabled(s)"
                 (click)="pickSlot(s.id)"
+                class="cursor-pointer rounded-[10px] border px-2 py-3 text-[0.84rem] transition-colors last:odd:col-span-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text disabled:cursor-not-allowed disabled:opacity-30"
+                [class]="
+                  selectedSlot() === s.id
+                    ? 'border-gold bg-gold/12 font-semibold text-gold'
+                    : 'border-white/14 bg-white/3 text-[#d5d9df] enabled:hover:border-gold/50'
+                "
               >
                 {{ s.label }}
               </button>
@@ -148,97 +246,118 @@
           </div>
 
           @if (selectedDay() === days[0].iso) {
-            <p class="hint">Time windows that are too soon are not available for today.</p>
+            <p class="mt-3.5 text-[0.78rem] leading-normal text-muted">Time windows that are too soon are not available for today.</p>
           }
           @if (submitted() && !selectedSlot()) {
-            <p class="error">Choose a time window to continue.</p>
+            <p class="error mt-3.5 text-[0.8rem] text-danger">Choose a time window to continue.</p>
           }
         </section>
 
-        <section class="card card--pay">
-          <header class="card__head">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5" /><path d="M3 10.5h18M7 15h3" /></svg>
+        <section class="flex flex-col rounded-[20px] border border-white/12 bg-linear-to-br from-[rgba(24,24,27,0.92)] to-[rgba(10,10,11,0.94)] p-4 backdrop-blur-md sm:p-6">
+          <header class="mb-5 flex items-center gap-3.5">
+            <span class="grid size-10 shrink-0 place-items-center rounded-full border border-gold/45" aria-hidden="true">
+              <svg class="size-[1.15rem] fill-none stroke-gold stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5" /><path d="M3 10.5h18M7 15h3" /></svg>
             </span>
-            <div>
-              <h2>Payment</h2>
-              <p>Pay securely by UPI or card.</p>
+            <div class="min-w-0 flex-1">
+              <h2 class="m-0 font-['Cormorant_Garamond','Times_New_Roman',serif] text-[1.4rem] font-semibold tracking-[0.01em] text-white">Payment</h2>
+              <p class="mt-0.5 text-[0.82rem] text-muted">Pay securely by UPI or card.</p>
             </div>
           </header>
 
-          <div class="pay" role="radiogroup" aria-label="Payment method">
+          <div class="grid gap-2.5" role="radiogroup" aria-label="Payment method">
             <button
               type="button"
               role="radio"
-              class="pay__opt"
-              [class.is-selected]="payMethod() === 'upi'"
               [attr.aria-checked]="payMethod() === 'upi'"
               (click)="pickPay('upi')"
+              class="flex cursor-pointer items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+              [class]="payMethod() === 'upi' ? 'border-gold bg-gold/8' : 'border-white/14 bg-white/3 hover:border-gold/50'"
             >
-              <span class="dot" aria-hidden="true"></span>
-              <span><strong>UPI</strong><small>GPay, PhonePe, Paytm, any UPI app</small></span>
+              <span
+                class="size-[1.1rem] shrink-0 rounded-full border-[1.5px] transition-colors"
+                [class]="payMethod() === 'upi' ? 'border-gold bg-gold shadow-[inset_0_0_0_3px_#121214]' : 'border-white/35'"
+                aria-hidden="true"
+              ></span>
+              <span><strong class="block text-[0.92rem] font-semibold">UPI</strong><small class="mt-0.5 block text-[0.78rem] text-muted">GPay, PhonePe, Paytm, any UPI app</small></span>
             </button>
+
             <button
               type="button"
               role="radio"
-              class="pay__opt"
-              [class.is-selected]="payMethod() === 'card'"
               [attr.aria-checked]="payMethod() === 'card'"
               (click)="pickPay('card')"
+              class="flex cursor-pointer items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+              [class]="payMethod() === 'card' ? 'border-gold bg-gold/8' : 'border-white/14 bg-white/3 hover:border-gold/50'"
             >
-              <span class="dot" aria-hidden="true"></span>
-              <span><strong>Debit / Credit Card</strong><small>Visa, Mastercard, RuPay</small></span>
+              <span
+                class="size-[1.1rem] shrink-0 rounded-full border-[1.5px] transition-colors"
+                [class]="payMethod() === 'card' ? 'border-gold bg-gold shadow-[inset_0_0_0_3px_#121214]' : 'border-white/35'"
+                aria-hidden="true"
+              ></span>
+              <span><strong class="block text-[0.92rem] font-semibold">Debit / Credit Card</strong><small class="mt-0.5 block text-[0.78rem] text-muted">Visa, Mastercard, RuPay</small></span>
             </button>
           </div>
 
-          <p class="secure">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+          <p class="mt-auto flex items-start gap-2.5 pt-4 text-[0.78rem] leading-snug text-muted">
+            <svg class="mt-0.5 size-4 shrink-0 fill-none stroke-gold stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
             You’ll complete payment on a secure gateway screen. We never see or store your card details.
           </p>
         </section>
       </div>
 
-      <!-- BOTTOM: summary bar -->
-      <aside class="summary" aria-label="Booking summary">
-        <h2>Your Booking</h2>
+      <!-- BOTTOM: summary -->
+      <aside
+        class="grid grid-cols-1 gap-x-10 gap-y-4 rounded-[20px] border border-gold bg-linear-to-br from-[rgba(24,24,27,0.92)] to-[rgba(10,10,11,0.94)] p-4 shadow-[0_0_40px_rgba(212,166,60,0.14)] backdrop-blur-md sm:p-6 lg:col-span-2 lg:grid-cols-[minmax(0,1fr)_19rem] lg:px-7"
+        aria-label="Booking summary"
+      >
+        <h2 class="m-0 font-['Cormorant_Garamond','Times_New_Roman',serif] text-[1.4rem] font-semibold tracking-[0.01em] text-white lg:col-span-2">Your Booking</h2>
 
-        <dl class="rows">
-          <div>
-            <dt>Car <a routerLink="/vehicles">Change</a></dt>
-            <dd>{{ carName() }}<small>{{ vehicle()?.plate }} · {{ segment() }}</small></dd>
+        <dl class="m-0 grid gap-3.5 lg:grid-cols-3 lg:gap-5">
+          <div class="grid grid-cols-[5.5rem_1fr] gap-3 sm:grid-cols-[6.5rem_1fr] lg:block">
+            <dt class="mt-0.5 text-[0.7rem] tracking-[0.14em] text-muted uppercase lg:mt-0 lg:mb-1">
+              Car <a routerLink="/vehicles" class="ml-1.5 text-[0.7rem] tracking-[0.04em] text-gold normal-case hover:underline">Change</a>
+            </dt>
+            <dd class="m-0 text-[0.92rem] font-semibold text-white">{{ carName() }}<small class="mt-0.5 block text-[0.76rem] font-normal text-muted">{{ vehicle()?.plate }} · {{ segment() }}</small></dd>
           </div>
-          <div>
-            <dt>Plan <a routerLink="/packages">Change</a></dt>
-            <dd>{{ plan()?.name }}<small>{{ plan()?.tagline }}</small></dd>
+          <div class="grid grid-cols-[5.5rem_1fr] gap-3 sm:grid-cols-[6.5rem_1fr] lg:block">
+            <dt class="mt-0.5 text-[0.7rem] tracking-[0.14em] text-muted uppercase lg:mt-0 lg:mb-1">
+              Plan <a routerLink="/packages" class="ml-1.5 text-[0.7rem] tracking-[0.04em] text-gold normal-case hover:underline">Change</a>
+            </dt>
+            <dd class="m-0 text-[0.92rem] font-semibold text-white">{{ plan()?.name }}<small class="mt-0.5 block text-[0.76rem] font-normal text-muted">{{ plan()?.tagline }}</small></dd>
           </div>
-          <div>
-            <dt>First Visit</dt>
-            <dd>
+          <div class="grid grid-cols-[5.5rem_1fr] gap-3 sm:grid-cols-[6.5rem_1fr] lg:block">
+            <dt class="mt-0.5 text-[0.7rem] tracking-[0.14em] text-muted uppercase lg:mt-0 lg:mb-1">First Visit</dt>
+            <dd class="m-0 text-[0.92rem] font-semibold text-white">
               {{ selectedDayLabel() }}
-              <small>{{ selectedSlotLabel() || 'Choose a time window' }}</small>
+              <small class="mt-0.5 block text-[0.76rem] font-normal text-muted">{{ selectedSlotLabel() || 'Choose a time window' }}</small>
             </dd>
           </div>
         </dl>
 
-        <div class="checkout">
-          <div class="total">
+        <div class="lg:self-end">
+          <div class="mb-3.5 flex items-baseline justify-between text-[0.74rem] tracking-[0.14em] text-muted uppercase">
             <span>Monthly Total</span>
-            <strong>{{ price() }}<small>/ month</small></strong>
+            <strong class="text-[1.9rem] font-bold tracking-normal text-white normal-case">{{ price() }}<small class="ml-1 text-[0.8rem] font-normal text-muted">/ month</small></strong>
           </div>
-          <button type="submit" class="btn">Pay {{ price() }} &amp; Confirm</button>
+          <button
+            type="submit"
+            class="w-full cursor-pointer rounded-[10px] bg-linear-to-b from-[#e8bd55] to-gold px-4 py-3.5 text-[0.78rem] font-semibold tracking-[0.14em] text-on-gold uppercase hover:from-[#f1c966] hover:to-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+          >
+            Pay {{ price() }} &amp; Confirm
+          </button>
         </div>
 
-        <ul class="trust">
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z" /><path d="M9 12l2 2 4-4" /></svg>
+        <ul class="m-0 flex list-none flex-col gap-3 border-t border-white/10 p-0 pt-4 lg:col-span-2 lg:flex-row lg:flex-wrap lg:gap-x-8">
+          <li class="flex items-center gap-2.5 text-[0.8rem] text-[#d5d9df]">
+            <svg class="size-[1.05rem] shrink-0 fill-none stroke-gold stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z" /><path d="M9 12l2 2 4-4" /></svg>
             Uniformed, verified detailers
           </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2.5" /><circle cx="12" cy="13" r="3" /><path d="M9 7l1.2-2h3.6L15 7" /></svg>
+          <li class="flex items-center gap-2.5 text-[0.8rem] text-[#d5d9df]">
+            <svg class="size-[1.05rem] shrink-0 fill-none stroke-gold stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2.5" /><circle cx="12" cy="13" r="3" /><path d="M9 7l1.2-2h3.6L15 7" /></svg>
             Before and after photos in your account
           </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" /></svg>
+          <li class="flex items-center gap-2.5 text-[0.8rem] text-[#d5d9df]">
+            <svg class="size-[1.05rem] shrink-0 fill-none stroke-gold stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" /></svg>
             Fixed price. No hidden charges.
           </li>
         </ul>

@@ -1,27 +1,10 @@
 :host {
-  --bg: #060606;
-  --surface: rgba(18, 18, 20, 0.85);
-  --line: #2b2d31;
-  --text: #eceef1;
-  --muted: #9aa0a8;
-  --gold: #d4a63c;
-  --gold-hover: #e2b84f;
-  --on-gold: #1a1405;
-  --danger: #ff8a80;
-  --font: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
   display: block;
-  font-family: var(--font);
-  color: var(--text);
 }
 
 .signup {
-  position: relative;
-  min-height: 100dvh;
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  background: var(--bg);
-  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh; // purane iPhones ke liye fallback
 
   // Gold diagonal stripes, top-right corner
   &::before {
@@ -50,38 +33,44 @@
   }
 }
 
-// ---------- Brand panel ----------
-.signup__brand {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 2.5rem 2rem 0;
-  overflow: hidden;
-  background: linear-gradient(180deg, #0a0a0b 0%, #060606 100%);
+// Do-column layout se pehle corners chhupe rahenge
+@media (max-width: 1279px) {
+  .signup::before,
+  .signup::after {
+    display: none;
+  }
 }
 
-// Real garage photo, anchored to the bottom and faded into the dark panel.
+// ---------- Garage photo ----------
+// Stacked layout: upar aur kinaaron par fade hota hai
 .scene {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1376 / 768;
+  height: 100%;
   object-fit: cover;
   opacity: 0.95;
-  // Photo stays invisible behind the logo and services, and fades in at the cars.
+  pointer-events: none;
   -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, transparent 24%, #000 44%, #000 82%, transparent 100%),
-    linear-gradient(to right, #000 86%, transparent 100%);
+    linear-gradient(to bottom, transparent 0%, #000 30%, #000 85%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to bottom, transparent 0%, transparent 24%, #000 44%, #000 82%, transparent 100%),
-    linear-gradient(to right, #000 86%, transparent 100%);
+    linear-gradient(to bottom, transparent 0%, #000 30%, #000 85%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
   mask-composite: intersect;
-  pointer-events: none;
+}
+
+// Desktop: photo aside ke bottom mein, upar ka hissa logo ke peeche chhupa rehta hai
+@media (min-width: 1280px) {
+  .scene {
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0%, transparent 24%, #000 44%, #000 82%, transparent 100%),
+      linear-gradient(to right, #000 86%, transparent 100%);
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, transparent 24%, #000 44%, #000 82%, transparent 100%),
+      linear-gradient(to right, #000 86%, transparent 100%);
+  }
 }
 
 .glow {
@@ -93,313 +82,111 @@
   pointer-events: none;
 }
 
-.strip {
-  position: absolute;
-  top: 0;
-  width: 3px;
-  background: linear-gradient(180deg, var(--gold), transparent);
-  box-shadow: 0 0 18px rgba(212, 166, 60, 0.7);
-  opacity: 0.75;
-
-  &--1 { left: 7%; height: 52%; }
-  &--2 { left: 10%; height: 30%; opacity: 0.45; }
-}
-
-.brand__top {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+// ---------- Logo, tagline, services ----------
+.brand-stack {
   width: 100%;
 }
 
-// Crops the empty margins out of the logo image. The blend is applied to this whole
-// masked box, so the logo's black background merges with whatever is behind it.
+// Desktop par gold strips se thoda door
+@media (min-width: 1280px) {
+  .brand-stack {
+    transform: translateX(3.5rem);
+  }
+}
+
 .logo-crop {
-  position: relative;
-  width: min(100%, 38rem);
-  aspect-ratio: 1372 / 685;
-  overflow: hidden;
-  mix-blend-mode: screen;
-  filter: brightness(1.2) contrast(1.2);
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 75%, transparent 100%);
-  mask-image: radial-gradient(ellipse at center, #000 75%, transparent 100%);
+  aspect-ratio: 768 / 354;
+  filter: drop-shadow(0 0 14px rgba(212, 166, 60, 0.14));
 }
 
 .logo-crop__img {
-  position: absolute;
-  top: -5.84%;
-  left: -10.9%;
-  width: 121.9%;
+  display: block;
+  width: 100%;
   height: auto;
 }
 
-.services {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem 2rem;
-  margin: 0.5rem 0 0;
-  padding: 0;
-  list-style: none;
+.logo-tagline {
+  margin: 0.25rem 0 0.8rem;
+  color: #d7d9dd;
+  font-size: clamp(0.55rem, 2.2vw, 0.68rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
 
-  li {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #d9dce1;
+.logo-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 0.75rem;
+  align-items: start;
+  width: min(100%, 38rem);
+  padding: 0.85rem 0.25rem;
+}
+
+@media (min-width: 416px) {
+  .logo-services {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+.logo-service {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  color: #f0c65b;
 
   svg {
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0.65rem;
+    flex: none;
     box-sizing: border-box;
+    width: 2.55rem;
+    height: 2.55rem;
+    padding: 0.55rem;
     fill: none;
-    stroke: var(--gold);
-    stroke-width: 1.5;
+    stroke: currentColor;
+    stroke-width: 1.6;
     stroke-linecap: round;
     stroke-linejoin: round;
-    border: 1px solid rgba(212, 166, 60, 0.55);
+    border: 1px solid rgba(212, 166, 60, 0.72);
     border-radius: 50%;
-    background: rgba(212, 166, 60, 0.07);
+    background: rgba(7, 7, 8, 0.5);
+  }
+
+  span {
+    color: #eceef1;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
   }
 }
 
-// Sits on the empty floor at the bottom of the photo, clear of the people and cars.
-.script {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 1.25rem;
-  z-index: 1;
-  margin: 0;
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-  line-height: 1.1;
-  text-align: center;
-  color: #f1f3f5;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
-
-  em {
-    font-style: normal;
-    color: var(--gold);
-  }
-}
-
-// ---------- Form card ----------
-.signup__panel {
-  position: relative;
-  z-index: 1;
-  align-self: center;
-  width: calc(100% - 3rem);
-  max-width: 28rem;
-  margin: 2rem auto;
-  padding: 2.25rem 2rem;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
-  border: 1px solid rgba(212, 166, 60, 0.45);
-  border-radius: 24px;
-  box-shadow: 0 0 48px rgba(212, 166, 60, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(10px);
-}
-
-h1 {
-  margin: 0 0 0.5rem;
-  font-size: 1.75rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.lead {
-  margin: 0 0 1.75rem;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.field {
-  margin-bottom: 1.1rem;
-
-  label {
-    display: block;
-    margin-bottom: 0.35rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
-}
-
-.optional {
-  color: var(--muted);
-  font-weight: 400;
-}
-
-input[type='text'],
-input[type='tel'],
-input[type='email'] {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0.75rem 0.875rem;
-  font: inherit;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-
-  &:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 1px;
-    border-color: var(--gold);
-  }
-}
-
-.phone {
-  display: flex;
-
-  input {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-  }
-}
-
-.phone__prefix {
+// Detailing ka icon logo image se kata hua hai
+.logo-service__badge {
   display: grid;
   place-items: center;
-  padding: 0 0.875rem;
-  color: var(--muted);
-  background: #1b1c1f;
-  border: 1px solid var(--line);
-  border-right: 0;
-  border-radius: 10px 0 0 10px;
+  box-sizing: border-box;
+  width: 2.55rem;
+  height: 2.55rem;
+  padding: 0.55rem;
+  border: 1px solid rgba(212, 166, 60, 0.72);
+  border-radius: 50%;
+  background: rgba(7, 7, 8, 0.5);
 }
 
-.otp {
-  font-size: 1.5rem;
-  letter-spacing: 0.5em;
-  text-align: center;
-}
-
-.check {
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-  margin: 0.25rem 0 0.75rem;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: var(--muted);
-
-  input {
-    margin-top: 0.15rem;
-    accent-color: var(--gold);
-  }
-}
-
-.field__error {
-  margin: 0.35rem 0 0;
-  font-size: 0.8125rem;
-  color: var(--danger);
-}
-
-.banner {
-  margin: 0.5rem 0 1rem;
-  padding: 0.7rem 0.875rem;
-  font-size: 0.875rem;
-  color: var(--danger);
-  background: rgba(255, 138, 128, 0.1);
-  border: 1px solid rgba(255, 138, 128, 0.3);
-  border-radius: 8px;
-}
-
-.btn {
+.logo-service .logo-service__source-icon {
+  display: block;
   width: 100%;
-  padding: 0.85rem 1rem;
-  font: inherit;
-  font-weight: 600;
-  color: var(--on-gold);
-  background: linear-gradient(180deg, #e8bd55, var(--gold));
-  border: 0;
-  border-radius: 10px;
-  cursor: pointer;
-
-  &:hover:not(:disabled) {
-    background: linear-gradient(180deg, #f1c966, var(--gold-hover));
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--text);
-    outline-offset: 2px;
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-}
-
-.switch {
-  margin: 1.25rem 0 0;
-  font-size: 0.875rem;
-  color: var(--muted);
-  text-align: center;
-
-  a {
-    color: var(--gold);
-    font-weight: 500;
-  }
-}
-
-.link {
+  height: 100%;
   padding: 0;
-  font: inherit;
-  font-weight: 500;
-  color: var(--gold);
-  background: none;
   border: 0;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-// ---------- Mobile ----------
-@media (max-width: 900px) {
-  .signup {
-    grid-template-columns: 1fr;
-
-    &::before,
-    &::after,
-    .strip {
-      display: none;
-    }
-  }
-
-  .signup__brand {
-    min-height: 34rem;
-    padding: 1.5rem 1rem 0;
-  }
-
-  .logo-crop {
-    width: min(100%, 24rem);
-  }
-
-  .services {
-    gap: 0.75rem 1.25rem;
-
-    svg {
-      width: 2.25rem;
-      height: 2.25rem;
-      padding: 0.5rem;
-    }
-  }
-
-  .script {
-    bottom: 0.75rem;
-    font-size: 1.6rem;
-  }
-
-  .signup__panel {
-    margin: 1.5rem auto 2.5rem;
-    padding: 1.75rem 1.25rem;
-  }
+  border-radius: 0;
+  background: transparent;
+  stroke: none;
+  mix-blend-mode: screen;
 }

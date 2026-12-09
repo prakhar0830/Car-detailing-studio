@@ -1,215 +1,362 @@
-<main class="page">
-  <!-- Full-Screen Clean Porsche Garage Background -->
-  <div class="bg-scene" aria-hidden="true">
-   <img class="bg-scene__img" src="garage-bg.jpg" alt="" />
-    <div class="bg-scene__overlay"></div>
+<main
+  class="relative flex min-h-dvh flex-col overflow-x-clip bg-bg bg-[radial-gradient(60%_40%_at_50%_0%,rgba(212,166,60,0.16),transparent_70%)] px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6 lg:px-12"
+  id="top"
+>
+  <!-- Background photo -->
+  <div class="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
+    <img class="size-full object-cover object-[30%_top] opacity-90" src="garage-bg.jpg" alt="" />
+    <div class="bg-overlay absolute inset-0"></div>
   </div>
-  <span class="strip strip--1" aria-hidden="true"></span>
-  <span class="strip strip--2" aria-hidden="true"></span>
+  <span
+    class="pointer-events-none absolute top-0 left-[4%] z-10 hidden h-[45%] w-[3px] bg-linear-to-b from-gold to-transparent opacity-60 shadow-[0_0_18px_rgba(212,166,60,0.7)] sm:block"
+    aria-hidden="true"
+  ></span>
+  <span
+    class="pointer-events-none absolute top-0 right-[4%] z-10 hidden h-[30%] w-[3px] bg-linear-to-b from-gold to-transparent opacity-40 shadow-[0_0_18px_rgba(212,166,60,0.7)] sm:block"
+    aria-hidden="true"
+  ></span>
 
-  <!-- Top Navigation -->
-  <header class="topbar">
-    <a class="brand-mark" routerLink="/vehicles" aria-label="Anjani Detailing Studio">
-  <img class="brand-mark__img" src="anjani-logo-nav.png" alt="Anjani Detailing Studio" />
-</a>
+  <!-- Top bar -->
+  <header class="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between gap-4">
+    <a routerLink="/vehicles" class="block w-36 shrink-0 sm:w-40 lg:w-42" aria-label="Anjani Detailing Studio">
+      <img class="block h-auto w-full" src="anjani-logo-nav.png" alt="Anjani Detailing Studio" />
+    </a>
 
-    <nav class="nav" aria-label="Dashboard navigation">
-      <a class="is-active" href="#top">Home</a>
-      <button type="button" class="nav__btn" (click)="openBooking()">My Cars</button>
-      <a href="#services">Services</a>
-      <a href="#footer">Contact</a>
-      <button type="button" class="nav__btn" (click)="logout()">Log Out</button>
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
+      <a href="#top" class="text-[0.72rem] font-medium tracking-[0.18em] text-gold uppercase">Home</a>
+      <button type="button" (click)="openBooking()" class="cursor-pointer text-[0.72rem] font-medium tracking-[0.18em] text-muted uppercase transition-colors hover:text-gold">My Cars</button>
+      <a href="#services" class="text-[0.72rem] font-medium tracking-[0.18em] text-muted uppercase transition-colors hover:text-gold">Services</a>
+      <a href="#footer" class="text-[0.72rem] font-medium tracking-[0.18em] text-muted uppercase transition-colors hover:text-gold">Contact</a>
+      <button type="button" (click)="logout()" class="cursor-pointer text-[0.72rem] font-medium tracking-[0.18em] text-muted uppercase transition-colors hover:text-gold">Log Out</button>
     </nav>
 
-    <button type="button" class="btn btn--pill" (click)="openBooking()">
-      BOOK NOW <span aria-hidden="true">→</span>
-    </button>
+    <div class="flex items-center gap-2.5">
+      <button
+        type="button"
+        (click)="openBooking()"
+        class="cursor-pointer rounded-full bg-linear-to-b from-[#f1c966] to-gold px-4 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-on-gold uppercase transition hover:-translate-y-px hover:shadow-[0_6px_20px_rgba(212,166,60,0.35)] sm:px-5"
+      >
+        Book now <span aria-hidden="true">→</span>
+      </button>
+
+      <button
+        type="button"
+        class="grid size-10 cursor-pointer place-items-center rounded-full border border-line bg-black/40 text-text lg:hidden"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-menu"
+        aria-label="Menu"
+      >
+        <svg class="size-5 fill-none stroke-current stroke-2 [stroke-linecap:round]" viewBox="0 0 24 24" aria-hidden="true">
+          @if (menuOpen()) {
+            <path d="M6 6l12 12M18 6L6 18" />
+          } @else {
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          }
+        </svg>
+      </button>
+    </div>
+
+    @if (menuOpen()) {
+      <div
+        id="mobile-menu"
+        class="absolute inset-x-0 top-full mt-2 rounded-2xl border border-gold/30 bg-[#0e0e11]/95 p-2 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur-md lg:hidden"
+      >
+        <a href="#top" (click)="closeMenu()" class="block rounded-xl px-4 py-3.5 text-sm tracking-[0.14em] text-gold uppercase hover:bg-gold/10">Home</a>
+        <button type="button" (click)="openBooking()" class="block w-full cursor-pointer rounded-xl px-4 py-3.5 text-left text-sm tracking-[0.14em] text-text uppercase hover:bg-gold/10">My Cars</button>
+        <a href="#services" (click)="closeMenu()" class="block rounded-xl px-4 py-3.5 text-sm tracking-[0.14em] text-text uppercase hover:bg-gold/10">Services</a>
+        <a href="#footer" (click)="closeMenu()" class="block rounded-xl px-4 py-3.5 text-sm tracking-[0.14em] text-text uppercase hover:bg-gold/10">Contact</a>
+        <button type="button" (click)="logout()" class="block w-full cursor-pointer rounded-xl px-4 py-3.5 text-left text-sm tracking-[0.14em] text-text uppercase hover:bg-gold/10">Log Out</button>
+      </div>
+    }
   </header>
 
-  <!-- Hero + Studio Stats -->
-  <section class="hero" id="top">
-  <p class="eyebrow">
+<!-- Hero -->
+<section class="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center pt-3 text-center sm:pt-5 lg:-translate-y-4 lg:pt-0">
+  <p class="mb-4 flex items-center gap-3 text-[0.65rem] font-medium tracking-[0.25em] text-gold uppercase [text-shadow:0_1px_10px_rgba(0,0,0,0.95)] sm:gap-4 sm:text-[0.68rem] sm:tracking-[0.42em] lg:mb-2">
+    <span class="h-px w-6 bg-linear-to-r from-transparent to-gold/80 sm:w-10" aria-hidden="true"></span>
     @if (firstName()) {
       Welcome, {{ firstName() }}
     } @else {
       Premium car care at your doorstep
     }
+    <span class="h-px w-6 bg-linear-to-l from-transparent to-gold/80 sm:w-10" aria-hidden="true"></span>
   </p>
-  <h1 class="hero__title">Royal treatment <span>for every car.</span></h1>
-  <p class="hero__lead">Add your car, pick a plan, and we’ll come to your home or office.</p>
 
-  <div class="hero__cta">
-    <button type="button" class="btn btn--gold" (click)="openBooking()">
-      BOOK NOW <span aria-hidden="true">→</span>
+  <h1
+    class="m-0 pl-[0.12em] font-['Cormorant_Garamond','Times_New_Roman',serif] text-[clamp(1.9rem,7.5vw,3.4rem)] leading-[1.12] font-medium tracking-[0.12em] text-[#f4f1ea] uppercase [text-shadow:0_2px_24px_rgba(0,0,0,0.8)] sm:tracking-[0.2em]"
+  >
+    Royal treatment
+    <span class="mt-[0.15em] block text-[1.12em] font-medium tracking-[0.06em] text-gold normal-case italic">for every car.</span>
+  </h1>
+  <span class="mt-3 block h-px w-16 bg-linear-to-r from-transparent via-gold to-transparent" aria-hidden="true"></span>
+</section>  
+  <!-- Buttons sit just above the services strip -->
+ <!-- Lead line + buttons, just above the services strip -->
+<div class="relative z-10 mx-auto mt-auto flex w-full max-w-7xl flex-col items-center pt-10 pb-5">
+
+ <p class="mb-5 text-balance rounded-full border border-gold/25 bg-[#101014]/75 px-5 py-2.5 text-center text-sm leading-snug font-medium tracking-wide text-white shadow-lg shadow-black/20 backdrop-blur-sm sm:text-base">
+  Add your car, pick a plan, and we’ll come to you <span class="whitespace-nowrap text-gold">— home or office.</span>
+ </p>
+
+  <div class="flex w-full flex-col items-center justify-center gap-3.5 sm:flex-row">
+    <button
+      type="button"
+      (click)="openBooking()"
+      class="w-full max-w-72 cursor-pointer rounded-full bg-linear-to-b from-[#f1c966] to-gold px-8 py-3.5 text-xs font-semibold tracking-[0.18em] text-on-gold uppercase transition hover:brightness-105 sm:w-auto sm:max-w-none"
+    >
+      Book now <span aria-hidden="true">→</span>
     </button>
-    <button type="button" class="btn btn--outline" (click)="openBooking()">
-      {{ vehicles().length > 0 ? 'SELECT CAR (' + vehicles().length + ')' : 'ADD YOUR CAR' }}
+    <button
+      type="button"
+      (click)="openBooking()"
+      class="w-full max-w-72 cursor-pointer rounded-full border border-gold/55 bg-[rgba(16,16,20,0.55)] px-8 py-3.5 text-xs font-semibold tracking-[0.18em] text-[#f4f1ea] uppercase backdrop-blur-sm transition hover:border-gold hover:text-gold sm:w-auto sm:max-w-none"
+    >
+      {{ vehicles().length > 0 ? 'Select car (' + vehicles().length + ')' : 'Add your car' }}
     </button>
   </div>
-</section>
+</div>
 
-  <!-- Services Strip + Footer -->
-  <section class="bottom-section" id="services">
-    <div class="services-strip">
-      <div class="service-card" (click)="openBooking()">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /></svg>
-        <div>
-          <h2>WE COME TO YOU</h2>
-          <p>Wash and detailing at your home or office.</p>
-        </div>
-      </div>
+  <!-- Services strip -->
+  <section id="services" class="relative z-10 mx-auto w-full max-w-7xl">
+    <div
+      class="grid grid-cols-2 gap-2 rounded-2xl border border-gold/30 bg-linear-to-br from-[rgba(14,14,17,0.88)] to-[rgba(10,10,12,0.76)] p-3 backdrop-blur-md sm:gap-4 sm:p-4 lg:grid-cols-4"
+    >
+      <button type="button" (click)="openBooking()" class="flex cursor-pointer flex-col items-center gap-2 rounded-[10px] p-2 text-center transition-colors hover:bg-gold/10 sm:flex-row sm:items-start sm:gap-3.5 sm:text-left">
+        <svg class="size-9 shrink-0 rounded-full border border-gold/75 bg-black/55 fill-none stroke-[#edc35a] stroke-[1.6] p-2 [stroke-linecap:round] [stroke-linejoin:round] sm:size-10" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7" /><path d="M5 10v10h14V10" /></svg>
+        <span>
+          <span class="block text-[0.68rem] font-semibold tracking-[0.12em] text-white uppercase sm:text-[0.72rem]">We come to you</span>
+          <span class="mt-1 block text-xs leading-snug text-[#d5d9df]">Wash and detailing at your home or office.</span>
+        </span>
+      </button>
 
-      <div class="service-card" (click)="openBooking()">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" /></svg>
-        <div>
-          <h2>TRAINED TEAM</h2>
-          <p>Uniformed, verified detailers with quality products.</p>
-        </div>
-      </div>
+      <button type="button" (click)="openBooking()" class="flex cursor-pointer flex-col items-center gap-2 rounded-[10px] p-2 text-center transition-colors hover:bg-gold/10 sm:flex-row sm:items-start sm:gap-3.5 sm:text-left">
+        <svg class="size-9 shrink-0 rounded-full border border-gold/75 bg-black/55 fill-none stroke-[#edc35a] stroke-[1.6] p-2 [stroke-linecap:round] [stroke-linejoin:round] sm:size-10" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" /></svg>
+        <span>
+          <span class="block text-[0.68rem] font-semibold tracking-[0.12em] text-white uppercase sm:text-[0.72rem]">Trained team</span>
+          <span class="mt-1 block text-xs leading-snug text-[#d5d9df]">Uniformed, verified detailers with quality products.</span>
+        </span>
+      </button>
 
-      <div class="service-card" (click)="openBooking()">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
-        <div>
-          <h2>BEFORE &amp; AFTER PHOTOS</h2>
-          <p>See proof of every job in your account.</p>
-        </div>
-      </div>
+      <button type="button" (click)="openBooking()" class="flex cursor-pointer flex-col items-center gap-2 rounded-[10px] p-2 text-center transition-colors hover:bg-gold/10 sm:flex-row sm:items-start sm:gap-3.5 sm:text-left">
+        <svg class="size-9 shrink-0 rounded-full border border-gold/75 bg-black/55 fill-none stroke-[#edc35a] stroke-[1.6] p-2 [stroke-linecap:round] [stroke-linejoin:round] sm:size-10" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+        <span>
+          <span class="block text-[0.68rem] font-semibold tracking-[0.12em] text-white uppercase sm:text-[0.72rem]">Before &amp; after photos</span>
+          <span class="mt-1 block text-xs leading-snug text-[#d5d9df]">See proof of every job in your account.</span>
+        </span>
+      </button>
 
-      <div class="service-card" (click)="openBooking()">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
-        <div>
-          <h2>CLEAR PRICING</h2>
-          <p>Fixed by car type. Pay by UPI or card. No hidden charges.</p>
-        </div>
-      </div>
+      <button type="button" (click)="openBooking()" class="flex cursor-pointer flex-col items-center gap-2 rounded-[10px] p-2 text-center transition-colors hover:bg-gold/10 sm:flex-row sm:items-start sm:gap-3.5 sm:text-left">
+        <svg class="size-9 shrink-0 rounded-full border border-gold/75 bg-black/55 fill-none stroke-[#edc35a] stroke-[1.6] p-2 [stroke-linecap:round] [stroke-linejoin:round] sm:size-10" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+        <span>
+          <span class="block text-[0.68rem] font-semibold tracking-[0.12em] text-white uppercase sm:text-[0.72rem]">Clear pricing</span>
+          <span class="mt-1 block text-xs leading-snug text-[#d5d9df]">Fixed by car type. Pay by UPI or card. No hidden charges.</span>
+        </span>
+      </button>
     </div>
-
-    <!-- <footer class="brand-footer" id="footer">
-      <p class="headline">Royal treatment, <em>at your doorstep.</em></p>
-      <p class="sub">Car wash and detailing, done at your home or office.</p>
-    </footer> -->
   </section>
 
-  <!-- Car Selection / Add Car Modal (Opens on "Book Now") -->
+  <!-- Car selection / Add car modal -->
   @if (bookingModalOpen()) {
-    <div class="modal-backdrop" (click)="closeBooking()">
-      <div class="main" (click)="$event.stopPropagation()">
-        <button type="button" class="modal-close" (click)="closeBooking()" aria-label="Close car selection">✕</button>
+    <div
+      class="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/80 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Choose your car"
+      (click)="closeBooking()"
+    >
+      <div class="flex min-h-full items-end justify-center sm:items-center sm:p-4">
+        <div class="w-full sm:max-w-[34rem]" (click)="$event.stopPropagation()">
+          <ol class="mb-4 flex items-center justify-center gap-2 px-4 pt-4 text-[0.8rem] text-muted sm:px-0 sm:pt-0" aria-label="Booking steps">
+            <li class="flex items-center gap-1.5 text-text">
+              <b class="grid size-6 place-items-center rounded-full border border-gold bg-gold text-[0.7rem] font-semibold text-on-gold">1</b> Your car
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-px w-7 bg-line" aria-hidden="true"></span>
+              <b class="grid size-6 place-items-center rounded-full border border-line text-[0.7rem] font-semibold">2</b> Package
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-px w-7 bg-line" aria-hidden="true"></span>
+              <b class="grid size-6 place-items-center rounded-full border border-line text-[0.7rem] font-semibold">3</b> Book
+            </li>
+          </ol>
 
-        <ol class="steps" aria-label="Booking steps">
-          <li class="is-active"><b>1</b> Your car</li>
-          <li><b>2</b> Package</li>
-          <li><b>3</b> Book</li>
-        </ol>
+          <section
+            class="relative rounded-t-3xl border border-gold/45 bg-linear-to-br from-[rgba(24,24,27,0.94)] to-[rgba(10,10,11,0.96)] px-5 pt-7 pb-[max(1.75rem,env(safe-area-inset-bottom))] shadow-[0_0_48px_rgba(212,166,60,0.12),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-lg sm:rounded-3xl sm:px-7 sm:py-8"
+          >
+            <button
+              type="button"
+              (click)="closeBooking()"
+              aria-label="Close car selection"
+              class="absolute top-4 right-4 grid size-9 cursor-pointer place-items-center rounded-full border border-line bg-white/5 text-muted hover:border-gold hover:text-text"
+            >
+              ✕
+            </button>
 
-        <section class="card">
-          @if (vehicles().length > 0) {
-            <h2>Select your car</h2>
-            <p class="lead">Choose the car you want to book for.</p>
+            @if (vehicles().length > 0) {
+              <h2 class="mb-2 pr-10 text-2xl font-semibold tracking-tight text-white">Select your car</h2>
+              <p class="mb-6 leading-normal text-muted">Choose the car you want to book for.</p>
 
-            <ul class="cars">
-              @for (v of vehicles(); track v.id) {
-                <li>
-                  <button type="button" class="car" (click)="choose(v.id)">
-                    <span class="car__name">{{ name(v) }}</span>
-                    <span class="car__meta">{{ v.plate }} · {{ segmentLabel(v.segment) }}</span>
-                  </button>
-                  <button type="button" class="remove" (click)="remove(v.id)" [attr.aria-label]="'Remove ' + name(v)">
-                    Remove
-                  </button>
-                </li>
+              <ul class="mb-4 grid gap-3">
+                @for (v of vehicles(); track v.id) {
+                  <li class="flex gap-2">
+                    <button
+                      type="button"
+                      (click)="choose(v.id)"
+                      class="flex flex-1 cursor-pointer flex-col gap-0.5 rounded-xl border border-line bg-surface px-4 py-3.5 text-left text-text hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                    >
+                      <span class="font-semibold">{{ name(v) }}</span>
+                      <span class="text-[0.8rem] tracking-[0.04em] text-muted">{{ v.plate }} · {{ segmentLabel(v.segment) }}</span>
+                    </button>
+                    <button
+                      type="button"
+                      (click)="remove(v.id)"
+                      [attr.aria-label]="'Remove ' + name(v)"
+                      class="cursor-pointer rounded-xl border border-line px-3 text-[0.8rem] text-muted hover:border-danger hover:text-danger"
+                    >
+                      Remove
+                    </button>
+                  </li>
+                }
+              </ul>
+
+              @if (!showForm()) {
+                <button
+                  type="button"
+                  (click)="showForm.set(true)"
+                  class="block w-full cursor-pointer rounded-[10px] border border-gold/50 px-4 py-3.5 font-semibold text-gold hover:bg-gold/10"
+                >
+                  + Add another car
+                </button>
+              } @else {
+                <h3 class="mt-6 mb-5 border-t border-line pt-5 text-base font-semibold text-white">Add a new car</h3>
               }
-            </ul>
-
-            @if (!showForm()) {
-              <button type="button" class="btn btn--ghost-card" (click)="showForm.set(true)">+ Add another car</button>
             } @else {
-              <h3>Add a new car</h3>
+              <h2 class="mb-2 pr-10 text-2xl font-semibold tracking-tight text-white">Add your car</h2>
+              <p class="mb-6 leading-normal text-muted">We use this to price your service and to identify your car when our team arrives.</p>
             }
-          } @else {
-            <h2>Add your car</h2>
-            <p class="lead">We use this to price your service and to identify your car when our team arrives.</p>
-          }
 
-          @if (showForm()) {
-            <form [formGroup]="form" (ngSubmit)="save()" novalidate>
-              <div class="field">
-                <label for="brand">Brand</label>
-                <select id="brand" formControlName="brand">
-                  <option value="" disabled>Select brand</option>
-                  @for (b of brands; track b) {
-                    <option [value]="b">{{ b }}</option>
-                  }
-                  <option value="Other">Other</option>
-                </select>
-                @if (show('brand')) {
-                  <p class="field__error" role="alert">Select your car’s brand.</p>
-                }
-              </div>
-
-              <div class="field">
-                @if (isOther()) {
-                  <label for="model">Brand and model</label>
-                  <input id="model" type="text" formControlName="model" placeholder="e.g. Jeep Compass" autocomplete="off" />
-                } @else {
-                  <label for="model">Model</label>
-                  <select id="model" formControlName="model">
-                    <option value="" disabled>{{ models().length ? 'Select model' : 'Select a brand first' }}</option>
-                    @for (m of models(); track m.model) {
-                      <option [value]="m.model">{{ m.model }}</option>
+            @if (showForm()) {
+              <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+                <div class="mb-4">
+                  <label for="brand" class="mb-1.5 block text-sm font-medium text-white">Brand</label>
+                  <select
+                    id="brand"
+                    formControlName="brand"
+                    class="select-arrow w-full rounded-[10px] border border-line bg-surface px-3.5 py-3 pr-9 text-base text-text focus-visible:border-gold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
+                  >
+                    <option value="" disabled>Select brand</option>
+                    @for (b of brands; track b) {
+                      <option [value]="b">{{ b }}</option>
                     }
+                    <option value="Other">Other</option>
                   </select>
-                }
-                @if (show('model')) {
-                  <p class="field__error" role="alert">Select or enter your car’s model.</p>
-                }
-              </div>
+                  @if (show('brand')) {
+                    <p class="mt-1.5 text-[13px] text-danger" role="alert">Select your car’s brand.</p>
+                  }
+                </div>
 
-              <fieldset class="field">
-                <legend>Car type <span class="optional">(decides your price)</span></legend>
-                <div class="chips">
-                  @for (s of segments; track s.value) {
-                    <label class="chip">
-                      <input type="radio" formControlName="segment" [value]="s.value" />
-                      <span>{{ s.label }}</span>
+                <div class="mb-4">
+                  @if (isOther()) {
+                    <label for="model" class="mb-1.5 block text-sm font-medium text-white">Brand and model</label>
+                    <input
+                      id="model"
+                      type="text"
+                      formControlName="model"
+                      placeholder="e.g. Jeep Compass"
+                      autocomplete="off"
+                      class="w-full rounded-[10px] border border-line bg-surface px-3.5 py-3 text-base text-text placeholder:text-muted/60 focus-visible:border-gold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
+                    />
+                  } @else {
+                    <label for="model" class="mb-1.5 block text-sm font-medium text-white">Model</label>
+                    <select
+                      id="model"
+                      formControlName="model"
+                      class="select-arrow w-full rounded-[10px] border border-line bg-surface px-3.5 py-3 pr-9 text-base text-text focus-visible:border-gold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
+                    >
+                      <option value="" disabled>{{ models().length ? 'Select model' : 'Select a brand first' }}</option>
+                      @for (m of models(); track m.model) {
+                        <option [value]="m.model">{{ m.model }}</option>
+                      }
+                    </select>
+                  }
+                  @if (show('model')) {
+                    <p class="mt-1.5 text-[13px] text-danger" role="alert">Select or enter your car’s model.</p>
+                  }
+                </div>
+
+                <fieldset class="mb-4 min-w-0 border-0 p-0">
+                  <legend class="mb-1.5 block p-0 text-sm font-medium text-white">
+                    Car type <span class="font-normal text-muted">(decides your price)</span>
+                  </legend>
+                  <div class="flex flex-wrap gap-2">
+                    @for (s of segments; track s.value) {
+                      <label class="relative">
+                        <input type="radio" formControlName="segment" [value]="s.value" class="peer absolute inset-0 cursor-pointer opacity-0" />
+                        <span
+                          class="block cursor-pointer rounded-full border border-line bg-surface px-3.5 py-2.5 text-[0.85rem] text-muted peer-checked:border-gold peer-checked:bg-gold/10 peer-checked:text-gold peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold"
+                        >
+                          {{ s.label }}
+                        </span>
+                      </label>
+                    }
+                  </div>
+                  @if (show('segment')) {
+                    <p class="mt-1.5 text-[13px] text-danger" role="alert">Choose your car type.</p>
+                  }
+                </fieldset>
+
+                <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+                  <div class="mb-4">
+                    <label for="plate" class="mb-1.5 block text-sm font-medium text-white">Number plate</label>
+                    <input
+                      id="plate"
+                      type="text"
+                      formControlName="plate"
+                      placeholder="UP32 AB 1234"
+                      maxlength="14"
+                      autocomplete="off"
+                      class="w-full rounded-[10px] border border-line bg-surface px-3.5 py-3 text-base tracking-[0.08em] text-text uppercase placeholder:text-muted/60 focus-visible:border-gold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
+                    />
+                    @if (show('plate')) {
+                      <p class="mt-1.5 text-[13px] text-danger" role="alert">Enter a valid number plate.</p>
+                    }
+                  </div>
+
+                  <div class="mb-4">
+                    <label for="color" class="mb-1.5 block text-sm font-medium text-white">
+                      Colour <span class="font-normal text-muted">(optional)</span>
                     </label>
-                  }
+                    <input
+                      id="color"
+                      type="text"
+                      formControlName="color"
+                      placeholder="e.g. Black"
+                      autocomplete="off"
+                      class="w-full rounded-[10px] border border-line bg-surface px-3.5 py-3 text-base text-text placeholder:text-muted/60 focus-visible:border-gold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
+                    />
+                  </div>
                 </div>
-                @if (show('segment')) {
-                  <p class="field__error" role="alert">Choose your car type.</p>
+
+                <button
+                  type="submit"
+                  class="mt-2 block w-full cursor-pointer rounded-[10px] bg-linear-to-b from-[#e8bd55] to-gold px-4 py-3.5 text-base font-semibold text-on-gold hover:from-[#f1c966] hover:to-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+                >
+                  Save and choose package
+                </button>
+                @if (vehicles().length > 0) {
+                  <button
+                    type="button"
+                    (click)="cancel()"
+                    class="mt-2 block w-full cursor-pointer rounded-[10px] border border-gold/50 px-4 py-3.5 font-semibold text-gold hover:bg-gold/10"
+                  >
+                    Cancel
+                  </button>
                 }
-              </fieldset>
-
-              <div class="row">
-                <div class="field">
-                  <label for="plate">Number plate</label>
-                  <input
-                    id="plate"
-                    class="plate"
-                    type="text"
-                    formControlName="plate"
-                    placeholder="UP32 AB 1234"
-                    maxlength="14"
-                    autocomplete="off"
-                  />
-                  @if (show('plate')) {
-                    <p class="field__error" role="alert">Enter a valid number plate.</p>
-                  }
-                </div>
-
-                <div class="field">
-                  <label for="color">Colour <span class="optional">(optional)</span></label>
-                  <input id="color" type="text" formControlName="color" placeholder="e.g. Black" autocomplete="off" />
-                </div>
-              </div>
-
-              <button class="btn btn--submit" type="submit">Save and choose package</button>
-              @if (vehicles().length > 0) {
-                <button type="button" class="btn btn--ghost-card" (click)="cancel()">Cancel</button>
-              }
-            </form>
-          }
-        </section>
+              </form>
+            }
+          </section>
+        </div>
       </div>
     </div>
   }

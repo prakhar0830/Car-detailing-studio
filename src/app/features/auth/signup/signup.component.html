@@ -1,56 +1,82 @@
-<main class="signup">
-  <aside class="signup__brand" aria-label="Anjani Detailing Studio">
-    <img class="scene" src="garage-bg.jpg" alt="" aria-hidden="true" />
-    <span class="strip strip--1" aria-hidden="true"></span>
-    <span class="strip strip--2" aria-hidden="true"></span>
+<main
+  class="signup relative grid grid-cols-1 overflow-hidden bg-bg pb-[env(safe-area-inset-bottom)] xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"
+>
+  <aside
+    class="relative flex flex-col items-center overflow-hidden bg-linear-to-b from-[#0a0a0b] to-[#060606] px-4 pt-6 md:pt-10 xl:px-8 xl:pt-10"
+    aria-label="Anjani Detailing Studio"
+  >
+    <span
+      class="absolute top-0 left-[7%] hidden h-[52%] w-[3px] bg-linear-to-b from-gold to-transparent opacity-75 shadow-[0_0_18px_rgba(212,166,60,0.7)] xl:block"
+      aria-hidden="true"
+    ></span>
+    <span
+      class="absolute top-0 left-[10%] hidden h-[30%] w-[3px] bg-linear-to-b from-gold to-transparent opacity-45 shadow-[0_0_18px_rgba(212,166,60,0.7)] xl:block"
+      aria-hidden="true"
+    ></span>
     <div class="glow" aria-hidden="true"></div>
 
-    <div class="brand__top">
-      <div class="logo-crop">
-        <img class="logo-crop__img" src="anjani-logo.png" alt="Anjani Detailing Studio" />
+    <div class="brand-stack relative flex w-full flex-col items-center">
+      <div class="logo-crop w-[min(100%,26rem)] md:w-[min(100%,32rem)] xl:w-[min(100%,38rem)]">
+        <img class="logo-crop__img" src="anjani-logo-nav.png" alt="Anjani Detailing Studio" />
       </div>
-
-      <ul class="services">
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" /></svg>
-          <span>Car wash</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z" /><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z" /></svg>
+      <p class="logo-tagline">Where every car gets royal treatment</p>
+      <div class="logo-services" aria-label="Our services">
+        <div class="logo-service">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 1 1-12 0c0-4.5 6-11 6-11Z" /></svg>
+          <span>Car Wash</span>
+        </div>
+        <div class="logo-service">
+          <div class="logo-service__badge"><svg class="logo-service__source-icon" viewBox="535 756 76 66" aria-hidden="true"><image href="anjani-logo.png" x="0" y="0" width="1672" height="941" preserveAspectRatio="none" /></svg></div>
           <span>Detailing</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" /></svg>
+        </div>
+        <div class="logo-service">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.3 8-8 10-4.7-2-8-5-8-10V6l8-3Z" /><path d="m8.5 12 2.2 2.2 4.8-4.8" /></svg>
           <span>PPF &amp; Coating</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" /></svg>
+        </div>
+        <div class="logo-service">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.6 2.4a8 8 0 0 1 1.7.7l2.1-1.1 2.8 2.8-1.1 2.1a8 8 0 0 1 .7 1.7L23 11v4l-2.4.6a8 8 0 0 1-.7 1.7l1.1 2.1-2.8 2.8-2.1-1.1a8 8 0 0 1-1.7.7L14 24h-4l-.6-2.4a8 8 0 0 1-1.7-.7l-2.1 1.1-2.8-2.8 1.1-2.1a8 8 0 0 1-.7-1.7L1 15v-4l2.4-.6a8 8 0 0 1 .7-1.7L3 6.6l2.8-2.8 2.1 1.1a8 8 0 0 1 1.7-.7L10 2Z" /><circle cx="12" cy="13" r="3" /></svg>
           <span>Customization</span>
-        </li>
-      </ul>
+        </div>
+      </div>
     </div>
 
-    <p class="script">Drive Clean. <em>Drive Premium.</em></p>
+    <!-- Photo: mobile/tablet par services ke neeche, desktop (xl) par aside ke bottom mein -->
+    <div class="relative mt-4 aspect-[1376/768] w-full max-w-3xl xl:absolute xl:inset-x-0 xl:bottom-0 xl:mt-0 xl:max-w-none">
+      <img class="scene" src="garage-bg.jpg" alt="" aria-hidden="true" />
+      <p
+        class="absolute inset-x-0 bottom-2 z-10 m-0 text-center font-['Great_Vibes',cursive] text-[clamp(1.6rem,5vw,2.25rem)] leading-[1.1] text-[#f1f3f5] [text-shadow:0_2px_18px_rgba(0,0,0,0.9)] xl:bottom-5"
+      >
+        Drive Clean. <em class="text-gold not-italic">Drive Premium.</em>
+      </p>
+    </div>
   </aside>
 
-  <section class="signup__panel">
+  <section
+    class="relative z-10 mx-auto my-6 w-[calc(100%-2rem)] max-w-md self-center rounded-3xl border border-gold/45 bg-linear-to-br from-white/6 to-white/[0.015] px-5 py-7 shadow-[0_0_48px_rgba(212,166,60,0.1),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md sm:w-[calc(100%-3rem)] sm:px-8 sm:py-9 md:max-w-lg xl:my-8"
+  >
     @if (step() === 'details') {
-      <h1>Create your account</h1>
-      <p class="lead">Book washes and detailing, and manage your subscription in one place.</p>
+      <h1 class="mb-2 text-[1.75rem] font-semibold tracking-tight">Create your account</h1>
+      <p class="mb-7 text-muted">Book washes and detailing, and manage your subscription in one place.</p>
 
       <form [formGroup]="detailsForm" (ngSubmit)="sendOtp()" novalidate>
-        <div class="field">
-          <label for="name">Full name</label>
-          <input id="name" type="text" formControlName="name" autocomplete="name" />
+        <div class="mb-4">
+          <label for="name" class="mb-1.5 block text-sm font-medium">Full name</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            autocomplete="name"
+            class="w-full rounded-[10px] border border-line bg-surface px-3.5 py-3 text-base text-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
+          />
           @if (showError('name')) {
-            <p class="field__error" role="alert">Enter your name (at least 2 characters).</p>
+            <p class="mt-1.5 text-[13px] text-danger" role="alert">Enter your name (at least 2 characters).</p>
           }
         </div>
 
-        <div class="field">
-          <label for="phone">Mobile number</label>
-          <div class="phone">
-            <span class="phone__prefix">+91</span>
+        <div class="mb-4">
+          <label for="phone" class="mb-1.5 block text-sm font-medium">Mobile number</label>
+          <div class="flex">
+            <span class="grid place-items-center rounded-l-[10px] border border-r-0 border-line bg-[#1b1c1f] px-3.5 text-muted">+91</span>
             <input
               id="phone"
               type="tel"
@@ -58,74 +84,98 @@
               maxlength="10"
               formControlName="phone"
               autocomplete="tel-national"
+              class="w-full min-w-0 rounded-[10px] rounded-l-none border border-line bg-surface px-3.5 py-3 text-base text-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
             />
           </div>
           @if (showError('phone')) {
-            <p class="field__error" role="alert">Enter a valid 10-digit mobile number.</p>
+            <p class="mt-1.5 text-[13px] text-danger" role="alert">Enter a valid 10-digit mobile number.</p>
           }
         </div>
 
-        <div class="field">
-          <label for="email">Email <span class="optional">(optional)</span></label>
-          <input id="email" type="email" formControlName="email" autocomplete="email" />
+        <div class="mb-4">
+          <label for="email" class="mb-1.5 block text-sm font-medium">
+            Email <span class="font-normal text-muted">(optional)</span>
+          </label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            class="w-full rounded-[10px] border border-line bg-surface px-3.5 py-3 text-base text-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
+          />
           @if (showError('email')) {
-            <p class="field__error" role="alert">Enter a valid email address.</p>
+            <p class="mt-1.5 text-[13px] text-danger" role="alert">Enter a valid email address.</p>
           }
         </div>
 
-        <label class="check">
-          <input type="checkbox" formControlName="terms" />
+        <label class="mt-1 mb-3 flex items-start gap-2.5 text-sm leading-snug text-muted">
+          <input type="checkbox" formControlName="terms" class="mt-0.5 size-4 shrink-0 accent-gold" />
           <span>I agree to the Terms of Service and Privacy Policy.</span>
         </label>
         @if (showError('terms')) {
-          <p class="field__error" role="alert">Accept the terms to continue.</p>
+          <p class="mb-3 text-[13px] text-danger" role="alert">Accept the terms to continue.</p>
         }
 
         @if (error()) {
-          <p class="banner" role="alert">{{ error() }}</p>
+          <p class="mt-2 mb-4 rounded-lg border border-danger/30 bg-danger/10 px-3.5 py-2.5 text-sm text-danger" role="alert">
+            {{ error() }}
+          </p>
         }
 
-        <button class="btn" type="submit" [disabled]="loading()">
+        <button
+          type="submit"
+          [disabled]="loading()"
+          class="w-full cursor-pointer rounded-[10px] bg-linear-to-b from-[#e8bd55] to-gold px-4 py-3.5 text-base font-semibold text-on-gold hover:enabled:from-[#f1c966] hover:enabled:to-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text disabled:cursor-not-allowed disabled:opacity-50"
+        >
           {{ loading() ? 'Sending code…' : 'Send code' }}
         </button>
       </form>
 
-      <p class="switch">Already have an account? <a routerLink="/login">Log in</a></p>
+      <p class="mt-5 text-center text-sm text-muted">
+        Already have an account? <a routerLink="/login" class="font-medium text-gold hover:underline">Log in</a>
+      </p>
     } @else {
-      <h1>Enter the code</h1>
-      <p class="lead">
+      <h1 class="mb-2 text-[1.75rem] font-semibold tracking-tight">Enter the code</h1>
+      <p class="mb-7 leading-normal text-muted">
         We sent a 6-digit code to {{ maskedPhone() }}.
-        <button type="button" class="link" (click)="editNumber()">Change number</button>
+        <button type="button" class="cursor-pointer font-medium text-gold underline" (click)="editNumber()">Change number</button>
       </p>
 
       <form [formGroup]="otpForm" (ngSubmit)="verifyOtp()" novalidate>
-        <div class="field">
-          <label for="otp">Verification code</label>
+        <div class="mb-4">
+          <label for="otp" class="mb-1.5 block text-sm font-medium">Verification code</label>
           <input
             id="otp"
-            class="otp"
             type="text"
             inputmode="numeric"
             maxlength="6"
             formControlName="otp"
             autocomplete="one-time-code"
+            class="w-full rounded-[10px] border border-line bg-surface px-3.5 py-3 text-center text-2xl tracking-[0.5em] text-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
           />
         </div>
 
         @if (error()) {
-          <p class="banner" role="alert">{{ error() }}</p>
+          <p class="mt-2 mb-4 rounded-lg border border-danger/30 bg-danger/10 px-3.5 py-2.5 text-sm text-danger" role="alert">
+            {{ error() }}
+          </p>
         }
 
-        <button class="btn" type="submit" [disabled]="loading() || otpForm.invalid">
+        <button
+          type="submit"
+          [disabled]="loading() || otpForm.invalid"
+          class="w-full cursor-pointer rounded-[10px] bg-linear-to-b from-[#e8bd55] to-gold px-4 py-3.5 text-base font-semibold text-on-gold hover:enabled:from-[#f1c966] hover:enabled:to-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text disabled:cursor-not-allowed disabled:opacity-50"
+        >
           {{ loading() ? 'Verifying…' : 'Verify and create account' }}
         </button>
       </form>
 
-      <p class="switch">
+      <p class="mt-5 text-center text-sm text-muted">
         @if (resendIn() > 0) {
           Resend code in {{ resendIn() }}s
         } @else {
-          Didn’t get it? <button type="button" class="link" (click)="resend()">Resend code</button>
+          Didn’t get it?
+          <button type="button" class="cursor-pointer font-medium text-gold underline" (click)="resend()">Resend code</button>
         }
       </p>
     }

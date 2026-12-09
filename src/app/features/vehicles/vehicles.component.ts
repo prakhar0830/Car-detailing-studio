@@ -1,11 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, computed, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { CATALOG, SEGMENTS, Segment, segmentLabel } from '../../core/car-catalog';
 import { VehicleService, vehicleName } from '../../core/vehical.service';
 import { AuthService } from '../../core/auth.service';
-
 
 // Standard (UP32 AB 1234) and Bharat series (22 BH 1234 AA) plates; spaces/hyphens allowed.
 const PLATE = /^(?:[A-Z]{2}[\s-]?\d{1,2}[\s-]?[A-Z]{1,3}[\s-]?\d{4}|\d{2}[\s-]?BH[\s-]?\d{4}[\s-]?[A-Z]{1,2})$/i;
@@ -24,7 +23,7 @@ export class VehiclesComponent {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly store = inject(VehicleService);
-  
+  private readonly auth = inject(AuthService);
 
   readonly brands = Object.keys(CATALOG);
   readonly segments = SEGMENTS;
@@ -33,6 +32,7 @@ export class VehiclesComponent {
   readonly vehicles = this.store.vehicles;
   readonly showForm = signal(this.store.vehicles().length === 0);
   readonly bookingModalOpen = signal(false);
+  readonly menuOpen = signal(false);
 
   readonly form = this.fb.nonNullable.group({
     brand: ['', Validators.required],
@@ -45,8 +45,6 @@ export class VehiclesComponent {
   private readonly brand = toSignal(this.form.controls.brand.valueChanges, { initialValue: '' });
   readonly isOther = computed(() => this.brand() === 'Other');
   readonly models = computed(() => CATALOG[this.brand()] ?? []);
-
-  private readonly auth = inject(AuthService);
   readonly firstName = computed(() => this.auth.user()?.name.trim().split(/\s+/)[0] ?? '');
 
   constructor() {
@@ -61,9 +59,30 @@ export class VehiclesComponent {
       const hit = this.models().find((x) => x.model === m);
       if (hit) segment.setValue(hit.segment);
     });
+
+    // Modal khula ho to peeche ka page scroll na kare (mobile par zaroori)
+    effect((onCleanup) => {
+      document.body.style.overflow = this.bookingModalOpen() ? 'hidden' : '';
+      onCleanup(() => (document.body.style.overflow = ''));
+    });
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeBooking();
+    this.closeMenu();
+  }
+
+  toggleMenu(): void {
+    this.menuOpen.update((v) => !v);
+  }
+
+  closeMenu(): void {
+    this.menuOpen.set(false);
   }
 
   openBooking(): void {
+    this.closeMenu();
     this.showForm.set(this.vehicles().length === 0);
     this.bookingModalOpen.set(true);
   }
@@ -96,7 +115,7 @@ export class VehiclesComponent {
   choose(id: string): void {
     this.store.select(id);
     this.bookingModalOpen.set(false);
-    this.router.navigate(['/packages']); // next screen we'll build
+    this.router.navigate(['/packages']);
   }
 
   remove(id: string): void {
@@ -110,7 +129,7 @@ export class VehiclesComponent {
   }
 
   logout(): void {
-  this.auth.logout();
-  this.router.navigate(['/login']);
-}
+    this.auth.logout();
+    this.router.navigate(['/login']);
+  }
 }

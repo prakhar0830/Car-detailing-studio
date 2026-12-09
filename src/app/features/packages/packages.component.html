@@ -1,58 +1,110 @@
-<main class="page">
-  <div class="bg" aria-hidden="true"><img src="hero-bg.jpg" alt="" /></div>
+<main class="page relative overflow-x-clip bg-bg px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-10">
+  <!-- Background -->
+  <div class="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
+    <img class="size-full object-cover object-[center_30%] opacity-50" src="hero-bg.jpg" alt="" />
+    <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,7,8,0.97)_0%,rgba(7,7,8,0.94)_22%,rgba(7,7,8,0.75)_45%,rgba(7,7,8,0.95)_100%)]"></div>
+  </div>
 
-  <header class="topbar">
-    <a class="logo" routerLink="/vehicles" aria-label="Anjani Detailing Studio, home">
-      <img src="anjani-logo-nav.png" alt="Anjani Detailing Studio" />
+  <header class="relative z-10 flex w-full items-center justify-between lg:px-6">
+    <a routerLink="/vehicles" class="block w-32 sm:w-38" aria-label="Anjani Detailing Studio, home">
+      <img class="block h-auto w-full" src="anjani-logo-nav.png" alt="Anjani Detailing Studio" />
     </a>
-    <a class="back" routerLink="/vehicles">← Back</a>
+    <a routerLink="/vehicles" class="text-sm font-medium text-muted transition-colors hover:text-gold">← Back</a>
   </header>
 
-  <section class="content">
-    <ol class="steps" aria-label="Booking steps">
-      <li class="is-done"><b>1</b> Your car</li>
-      <li class="is-active"><b>2</b> Package</li>
-      <li><b>3</b> Book</li>
+  <section class="relative z-10 mx-auto mt-4 max-w-5xl text-center sm:mt-2 lg:-mt-3">    <!-- Steps: dark pill, taaki peeche ki light na dikhe -->
+    <ol
+      class="mx-auto mb-3 inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-black/70 px-4 py-2 text-[0.8rem] text-muted backdrop-blur-md"
+      aria-label="Booking steps"
+    >
+      <li class="flex items-center gap-1.5 text-text">
+        <b class="grid size-6 place-items-center rounded-full border border-gold text-[0.7rem] font-semibold text-gold">1</b>
+        <span class="hidden sm:inline">Your car</span>
+      </li>
+      <li class="flex items-center gap-2 text-text">
+        <span class="h-px w-5 bg-line sm:w-7" aria-hidden="true"></span>
+        <b class="grid size-6 place-items-center rounded-full border border-gold bg-gold text-[0.7rem] font-semibold text-on-gold">2</b>
+        Package
+      </li>
+      <li class="flex items-center gap-2">
+        <span class="h-px w-5 bg-line sm:w-7" aria-hidden="true"></span>
+        <b class="grid size-6 place-items-center rounded-full border border-line text-[0.7rem] font-semibold">3</b>
+        <span class="hidden sm:inline">Book</span>
+      </li>
     </ol>
 
-    <h1>Choose your plan</h1>
+    <h1
+  class="m-0 pl-[0.12em] font-['Cormorant_Garamond','Times_New_Roman',serif] text-[clamp(1.5rem,7vw,2.6rem)] leading-[1.1] font-medium tracking-[0.1em] whitespace-nowrap text-[#f4f1ea] uppercase [text-shadow:0_2px_24px_rgba(0,0,0,0.8)] sm:tracking-[0.16em]"
+>
+  Choose
+  <span class="ml-[0.2em] text-[1.12em] font-medium tracking-[0.04em] text-gold normal-case italic">your plan</span>
+</h1>
+<span class="mx-auto mt-3 mb-3.5 block h-px w-16 bg-linear-to-r from-transparent via-gold to-transparent" aria-hidden="true"></span>
 
     @if (vehicle(); as v) {
-      <p class="car-chip">
-        For <strong>{{ carName() }}</strong> · {{ v.plate }} · {{ segment() }}
-        <a routerLink="/vehicles">Change car</a>
+      <p class="inline-flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-1 rounded-2xl border border-gold/35 bg-black/50 px-4 py-2 text-[0.85rem] text-[#d5d9df] sm:rounded-full">
+        <span>For <strong class="text-white">{{ carName() }}</strong></span>
+        <span aria-hidden="true">·</span>
+        <span>{{ v.plate }}</span>
+        <span aria-hidden="true">·</span>
+        <span>{{ segment() }}</span>
+        <a routerLink="/vehicles" class="ml-1.5 text-gold underline-offset-2 hover:underline">Change car</a>
       </p>
     }
 
-    <div class="plans">
+    <!-- Plans: mobile/tablet par ek column (Recommended sabse upar), laptop par 3 -->
+    <div class="mx-auto mt-8 grid max-w-104 grid-cols-1 items-stretch gap-5 text-left lg:max-w-none lg:grid-cols-3 lg:gap-5">
       @for (p of plans; track p.id) {
-        <article class="plan" [class.plan--featured]="p.recommended">
+        <article
+          class="relative flex flex-col rounded-[20px] border bg-linear-to-br from-[rgba(24,24,27,0.92)] to-[rgba(10,10,11,0.94)] px-5 py-6 backdrop-blur-md sm:px-6 sm:py-7"
+          [class.border-gold]="p.recommended"
+          [class.shadow-[0_0_40px_rgba(212,166,60,0.18)]]="p.recommended"
+          [class.order-first]="p.recommended"
+          [class.lg:order-none]="p.recommended"
+          [class.lg:-translate-y-2]="p.recommended"
+          [class.border-white/12]="!p.recommended"
+        >
           @if (p.recommended) {
-            <span class="badge">Recommended</span>
+            <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-linear-to-b from-[#f1c966] to-gold px-3.5 py-1 text-[0.68rem] font-bold tracking-[0.12em] whitespace-nowrap text-on-gold uppercase">
+              Recommended
+            </span>
           }
-          <h2>{{ p.name }}</h2>
-          <p class="tagline">{{ p.tagline }}</p>
 
-          <p class="price">
-            <strong>{{ price(p) }}</strong><span>/ month</span>
+          <h2 class="m-0 text-xl font-semibold text-white">{{ p.name }}</h2>
+          <p class="mt-1 text-[0.85rem] text-muted">{{ p.tagline }}</p>
+
+          <p class="my-5">
+            <strong class="text-4xl font-bold text-white">{{ price(p) }}</strong>
+            <span class="ml-1.5 text-[0.85rem] text-muted">/ month</span>
           </p>
 
-          <ul class="features">
+          <ul class="mb-6 grid flex-1 gap-2.5">
             @for (f of p.features; track f) {
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" /></svg>
+              <li class="flex items-start gap-2.5 text-[0.88rem] leading-snug text-[#d5d9df]">
+                <svg class="mt-0.5 size-[1.1rem] shrink-0 fill-none stroke-gold stroke-[2.2] [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12l4 4 10-10" />
+                </svg>
                 {{ f }}
               </li>
             }
           </ul>
 
-          <button type="button" class="btn" [class.btn--outline]="!p.recommended" (click)="choose(p)">
+          <button
+            type="button"
+            (click)="choose(p)"
+            class="w-full cursor-pointer rounded-[10px] px-4 py-3.5 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+            [class]="
+              p.recommended
+                ? 'bg-linear-to-b from-[#e8bd55] to-gold text-on-gold hover:from-[#f1c966] hover:to-gold-hover'
+                : 'border border-gold/55 bg-transparent text-gold hover:bg-gold/10'
+            "
+          >
             Choose {{ p.name }}
           </button>
         </article>
       }
     </div>
 
-    <p class="note">Price is based on your car type.</p>
+    <p class="mt-6 text-[0.8rem] text-muted">Price is based on your car type.</p>
   </section>
 </main>

@@ -1,107 +1,174 @@
-<main class="page">
-  <div class="bg" aria-hidden="true"><img src="hero-bg.jpg" alt="" /></div>
+<main class="page relative overflow-x-clip bg-bg px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-12 lg:flex lg:flex-col lg:pt-4 lg:pb-4">
+  <!-- Background -->
+  <div class="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
+    <img class="size-full object-cover object-[center_30%] opacity-50" src="hero-bg.jpg" alt="" />
+    <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,7,8,0.97)_0%,rgba(7,7,8,0.94)_22%,rgba(7,7,8,0.75)_45%,rgba(7,7,8,0.95)_100%)]"></div>
+  </div>
 
-  <header class="topbar">
-    <a class="logo" routerLink="/vehicles" aria-label="Anjani Detailing Studio, home">
-      <img src="anjani-logo-nav.png" alt="Anjani Detailing Studio" />
+  <header class="relative z-10 flex w-full items-center lg:absolute lg:top-4 lg:left-6 lg:w-auto">
+    <a routerLink="/vehicles" class="block w-32 sm:w-38 lg:w-36" aria-label="Anjani Detailing Studio, home">
+      <img class="block h-auto w-full" src="anjani-logo-nav.png" alt="Anjani Detailing Studio" />
     </a>
   </header>
 
   @if (confirmed; as c) {
-    <section class="content">
-      <ol class="steps" aria-label="Booking steps">
-        <li class="is-done"><b>1</b> Your Car</li>
-        <li class="is-done"><b>2</b> Package</li>
-        <li class="is-done"><b>3</b> Book</li>
+    <section class="relative z-10 mx-auto mt-4 w-full max-w-4xl text-center sm:mt-2 lg:my-auto">
+      <!-- Steps: teeno done (kam height wale laptop par chhup jata hai) -->
+      <ol
+        class="steps-pill mx-auto mb-6 inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-black/70 px-4 py-2 text-[0.8rem] text-text backdrop-blur-md lg:mb-3"
+        aria-label="Booking steps"
+      >
+        <li class="flex items-center gap-1.5">
+          <b class="grid size-6 place-items-center rounded-full border border-gold text-[0.7rem] font-semibold text-gold">1</b>
+          <span class="hidden sm:inline">Your Car</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="h-px w-5 bg-gold/60 sm:w-7" aria-hidden="true"></span>
+          <b class="grid size-6 place-items-center rounded-full border border-gold text-[0.7rem] font-semibold text-gold">2</b>
+          <span class="hidden sm:inline">Package</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="h-px w-5 bg-gold/60 sm:w-7" aria-hidden="true"></span>
+          <b class="grid size-6 place-items-center rounded-full border border-gold text-[0.7rem] font-semibold text-gold">3</b>
+          <span class="hidden sm:inline">Book</span>
+        </li>
       </ol>
 
-      <div class="tick" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+      <!-- Tick -->
+      <div
+        class="tick mx-auto mb-5 grid size-16 place-items-center rounded-full border border-gold bg-gold/10 shadow-[0_0_40px_rgba(212,166,60,0.25)] sm:size-17 lg:mb-3 lg:size-12"
+        aria-hidden="true"
+      >
+        <svg class="size-8 fill-none stroke-gold stroke-[2.2] [stroke-linecap:round] [stroke-linejoin:round] lg:size-6" viewBox="0 0 24 24">
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
       </div>
 
-      <h1>Booking Received</h1>
-      <p class="lead">
-        Thank you, {{ firstName(c) }}. We have your request for
-        <strong>{{ longDate(c.details.date) }}</strong>.
+      <h1
+        class="m-0 font-['Cormorant_Garamond','Times_New_Roman',serif] text-[clamp(2rem,8vw,3rem)] leading-[1.1] font-medium tracking-[0.02em] text-[#f4f1ea] [text-shadow:0_2px_24px_rgba(0,0,0,0.8)] lg:text-[2.4rem]"
+      >
+        Booking Received
+      </h1>
+      <span class="mx-auto mt-3 mb-3 block h-px w-16 bg-linear-to-r from-transparent via-gold to-transparent lg:mt-2 lg:mb-2" aria-hidden="true"></span>
+
+      <!-- Date ek hi line mein: whitespace-nowrap -->
+      <p class="mx-auto max-w-2xl text-[0.92rem] leading-relaxed text-muted sm:text-[0.95rem]">
+        Thank you, <span class="capitalize">{{ firstName(c) }}</span>. We have your request for
+        <strong class="font-semibold whitespace-nowrap text-white">{{ longDate(c.details.date) }}</strong>.
       </p>
 
-      <div class="ref">
-        <span>Booking Reference</span>
-        <strong>{{ c.ref }}</strong>
-        <button type="button" class="copy" (click)="copyRef(c.ref)">{{ copied() ? 'Copied' : 'Copy' }}</button>
+      <!-- Booking reference -->
+      <div
+        class="mx-auto mt-5 mb-6 flex w-fit max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-2xl border border-gold/40 bg-black/60 px-4 py-2.5 backdrop-blur-md sm:rounded-full sm:py-2 sm:pr-2.5 sm:pl-5 lg:mt-4 lg:mb-5"
+      >
+        <span class="text-[0.68rem] tracking-[0.14em] text-muted uppercase">Booking Reference</span>
+        <strong class="text-base tracking-widest break-all text-gold">{{ c.ref }}</strong>
+        <button
+          type="button"
+          (click)="copyRef(c.ref)"
+          class="cursor-pointer rounded-full border border-gold/50 bg-transparent px-3.5 py-1.5 text-[0.7rem] font-semibold tracking-widest text-gold uppercase hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+        >
+          {{ copied() ? 'Copied' : 'Copy' }}
+        </button>
       </div>
 
-      <div class="cards">
-        <section class="card">
-          <h2>Booking Details</h2>
-          <dl class="rows">
-            <div>
-              <dt>Car</dt>
-              <dd>{{ c.car.name }}<small>{{ c.car.plate }} · {{ c.car.segmentLabel }}</small></dd>
+      <!-- Cards: phone par ek column, laptop par do -->
+      <div class="mx-auto grid max-w-136 grid-cols-[minmax(0,1fr)] items-stretch gap-5 text-left lg:max-w-none lg:grid-cols-2 lg:gap-4">
+        <!-- Booking details -->
+        <section class="flex min-w-0 flex-col rounded-[20px] border border-white/12 bg-linear-to-br from-[rgba(24,24,27,0.92)] to-[rgba(10,10,11,0.94)] p-4 backdrop-blur-md sm:p-6 lg:p-5">
+          <h2 class="m-0 mb-4 font-['Cormorant_Garamond','Times_New_Roman',serif] text-[1.4rem] font-semibold tracking-[0.01em] text-white lg:mb-3">Booking Details</h2>
+
+          <dl class="m-0 mb-5 grid gap-4 lg:mb-4 lg:gap-3">
+            <div class="grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
+              <dt class="pt-0.5 text-[0.7rem] tracking-[0.14em] text-muted uppercase">Car</dt>
+              <dd class="m-0 text-[0.9rem] leading-snug font-semibold text-white">
+                {{ c.car.name }}
+                <small class="mt-0.5 block text-[0.76rem] font-normal text-muted">{{ c.car.plate }} · {{ c.car.segmentLabel }}</small>
+              </dd>
             </div>
-            <div>
-              <dt>Plan</dt>
-              <dd>{{ c.planName }}<small>{{ c.planTagline }}</small></dd>
+
+            <div class="grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
+              <dt class="pt-0.5 text-[0.7rem] tracking-[0.14em] text-muted uppercase">Plan</dt>
+              <dd class="m-0 text-[0.9rem] leading-snug font-semibold text-white">
+                {{ c.planName }}
+                <small class="mt-0.5 block text-[0.76rem] font-normal text-muted">{{ c.planTagline }}</small>
+              </dd>
             </div>
-            <div>
-              <dt>First Visit</dt>
-              <dd>{{ longDate(c.details.date) }}<small>{{ slotLabel(c.details.slot) }}</small></dd>
+
+            <div class="grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
+              <dt class="pt-0.5 text-[0.7rem] tracking-[0.14em] text-muted uppercase">First Visit</dt>
+              <dd class="m-0 text-[0.9rem] leading-snug font-semibold text-white">
+                {{ longDate(c.details.date) }}
+                <small class="mt-0.5 block text-[0.76rem] font-normal text-muted">{{ slotLabel(c.details.slot) }}</small>
+              </dd>
             </div>
-            <div>
-              <dt>Address</dt>
-              <dd>
+
+            <div class="grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
+              <dt class="pt-0.5 text-[0.7rem] tracking-[0.14em] text-muted uppercase">Address</dt>
+              <dd class="m-0 text-[0.9rem] leading-snug font-semibold wrap-break-word text-white">
                 {{ addressLine(c) }}
                 @if (c.details.addressType) {
-                  <span class="tag">{{ c.details.addressType }}</span>
+                  <span class="ml-1.5 inline-block rounded-full border border-gold/50 px-2.5 py-0.5 align-middle text-[0.68rem] font-semibold tracking-[0.08em] text-gold uppercase">{{ c.details.addressType }}</span>
                 }
                 @if (c.details.mapLink) {
-                  <small><a [href]="c.details.mapLink" target="_blank" rel="noopener">View map pin</a></small>
+                  <small class="mt-0.5 block text-[0.76rem] font-normal">
+                    <a [href]="c.details.mapLink" target="_blank" rel="noopener" class="text-gold hover:underline">View map pin</a>
+                  </small>
                 }
               </dd>
             </div>
-            <div>
-              <dt>Contact</dt>
-              <dd>+91 {{ c.details.phone }}</dd>
+
+            <div class="grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
+              <dt class="pt-0.5 text-[0.7rem] tracking-[0.14em] text-muted uppercase">Contact</dt>
+              <dd class="m-0 text-[0.9rem] leading-snug font-semibold text-white">+91 {{ c.details.phone }}</dd>
             </div>
-            <div>
-              <dt>Payment</dt>
-              <dd>{{ paymentText(c) }}</dd>
+
+            <div class="grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
+              <dt class="pt-0.5 text-[0.7rem] tracking-[0.14em] text-muted uppercase">Payment</dt>
+              <dd class="m-0 text-[0.9rem] leading-snug font-semibold text-white">{{ paymentText(c) }}</dd>
             </div>
           </dl>
 
-          <div class="total">
+          <div class="mt-auto flex items-baseline justify-between border-t border-white/12 pt-4 text-[0.74rem] tracking-[0.14em] text-muted uppercase lg:pt-3">
             <span>Monthly Total</span>
-            <strong>{{ formatPrice(c.monthlyPrice) }}<small>/ month</small></strong>
+            <strong class="text-[1.7rem] font-bold tracking-normal text-white normal-case">{{ formatPrice(c.monthlyPrice) }}<small class="ml-1 text-[0.8rem] font-normal text-muted">/ month</small></strong>
           </div>
         </section>
 
-        <section class="card">
-          <h2>What Happens Next</h2>
-          <ol class="next">
-            <li>
-              <b>1</b>
-              <div>
-                <strong>We Confirm Your Slot</strong>
-                <p>Our team will call or message you on +91 {{ c.details.phone }} to confirm your first visit.</p>
+        <!-- What happens next -->
+        <section class="flex min-w-0 flex-col rounded-[20px] border border-white/12 bg-linear-to-br from-[rgba(24,24,27,0.92)] to-[rgba(10,10,11,0.94)] p-4 backdrop-blur-md sm:p-6 lg:p-5">
+          <h2 class="m-0 mb-4 font-['Cormorant_Garamond','Times_New_Roman',serif] text-[1.4rem] font-semibold tracking-[0.01em] text-white lg:mb-3">What Happens Next</h2>
+
+          <ol class="m-0 mb-6 grid list-none gap-4 p-0 lg:mb-4 lg:gap-3">
+            <li class="flex items-start gap-3.5">
+              <b class="grid size-[1.9rem] shrink-0 place-items-center rounded-full border border-gold/55 text-[0.8rem] text-gold">1</b>
+              <div class="min-w-0">
+                <strong class="block text-[0.92rem] font-semibold text-white">We Confirm Your Slot</strong>
+                <p class="mt-1 text-[0.82rem] leading-normal text-muted">Our team will call or message you on +91 {{ c.details.phone }} to confirm your first visit.</p>
               </div>
             </li>
-            <li>
-              <b>2</b>
-              <div>
-                <strong>We Come to You</strong>
-                <p>A uniformed detailer arrives at your address in your chosen time window, with everything needed.</p>
+            <li class="flex items-start gap-3.5">
+              <b class="grid size-[1.9rem] shrink-0 place-items-center rounded-full border border-gold/55 text-[0.8rem] text-gold">2</b>
+              <div class="min-w-0">
+                <strong class="block text-[0.92rem] font-semibold text-white">We Come to You</strong>
+                <p class="mt-1 text-[0.82rem] leading-normal text-muted">A uniformed detailer arrives at your address in your chosen time window, with everything needed.</p>
               </div>
             </li>
-            <li>
-              <b>3</b>
-              <div>
-                <strong>You See the Results</strong>
-                <p>Before and after photos of each visit will appear in your account.</p>
+            <li class="flex items-start gap-3.5">
+              <b class="grid size-[1.9rem] shrink-0 place-items-center rounded-full border border-gold/55 text-[0.8rem] text-gold">3</b>
+              <div class="min-w-0">
+                <strong class="block text-[0.92rem] font-semibold text-white">You See the Results</strong>
+                <p class="mt-1 text-[0.82rem] leading-normal text-muted">Before and after photos of each visit will appear in your account.</p>
               </div>
             </li>
           </ol>
 
-          <a class="btn" routerLink="/vehicles">Back to Home</a>
+          <a
+            routerLink="/vehicles"
+            class="mt-auto block rounded-[10px] bg-linear-to-b from-[#e8bd55] to-gold px-4 py-3.5 text-center text-[0.78rem] font-semibold tracking-[0.14em] text-on-gold uppercase no-underline hover:from-[#f1c966] hover:to-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+          >
+            Back to Home
+          </a>
         </section>
       </div>
     </section>
